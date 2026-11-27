@@ -447,6 +447,14 @@ pulse/cursor-bob PHASE) re-check once the full nav captures.
 
 ---
 
+## 5c. What a trip costs (2026-11-28)
+
+The period and the owed-stop dword (bank 0xb382, `0x45105a0` — the same word the tooltip's dest-0 band reads): every
+site that sets, charges or reads them, and the totals measured on four scenarios, are in
+[probes/mod-loader-s14-deals-orders-time.md](probes/mod-loader-s14-deals-orders-time.md) "What a town trip costs".
+Destinations by the map's own labels (probe `town-rounds-week3`): 0 Recettear, 1 Market, 2 Town Square, 3 Merchant's
+Guild, 4 Pub, 5 Chapel, 6 Adventurer's Guild.
+
 ## 6. Live-check residue (Frida/capture confirmations — not blockers)
 
 The static RE is internally consistent; these would *confirm* details and are cheap to fold
