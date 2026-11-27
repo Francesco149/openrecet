@@ -50,6 +50,23 @@ blur is active (`0x6a49994 > 0`, `0x6a49990 == 2`, …) and `0x454191` composite
 (0,0)–(640,480) virtual (UV 0..1), the radial blur via 12 inset quads of the blur RT, and the pause background.
 So that texture must follow the real target size and its composite quads must cover the real width.
 
+### Who renders off-screen (mod-loader S12.3, 2026-11-27)
+
+Every `SetRenderTarget` in game code is in `0x4547ab` / `0x45404b` / `0x454191` (the other four sites, `0x4d173d`,
+`0x4d199b`, `0x4d1c85`, `0x4d32f7`, are statically linked D3DX with no direct caller) [doc: IDA, vtable +0x7c]. The
+render function sends the scene to the RT surface when `0x6a49994 > 0 || 0x6a49990 == 2 || (0x6a4999c == 2 && 0x438b1b0 == 0)`.
+Three users:
+
+| counter | started by | frames with an off-screen pass | what is seen |
+|---|---|---|---|
+| `0x6a4999c` capture | `0x453384` (pause, skip prompt) | 2: scene → RT, then the blur (RT → blur RT → RT, 12 inset quads) | the RT fading in behind the menu (quirk 123) |
+| `0x6a49990` crossfade | `0x4532b1` ← `0x44b38c`, `0x44b635` (dungeon flow), `0x47e711` | 1: scene → RT at count 2 | the captured picture over the live scene, alpha `255 − 8·n` (n = 3..31), 30 frames |
+| `0x6a49994` wobble | `0x4532bc(len)` ← actor AI `0x420f4d` `0x424641` `0x424b42` `0x42aef7` `0x42b6b7` `0x42f7ad` `0x430c6d` `0x43ae20`, floor-99 event `0x44f13d`; len 16 / 30 / 32 / 40 / 80 | every frame for `len`: the LIVE scene → RT | the RT over the uncleared picture, alpha `255 − sin(n·π/len)·200`: an afterimage |
+
+Census (`rt_census` mod, lockstep replays) [probe]: `bossrush-crystal-c` (142.5k frames): 79 wobbles (36 × 32, 28 × 16,
+12 × 30, 3 × 80 frames = 1.5 % of the run), 29 crossfades, 9 pauses; `dungeon0-full` (44k): 0 wobbles, 1 crossfade,
+3 pauses. Shop / town / event scenarios: see the mod loader's SESSIONS S12.3.
+
 ## The 640 / 480 / 320 / 240 float literals
 
 ~430 of them in `.text` [doc]: all are positions / sizes in the virtual 640×480 space handed to the quad path
