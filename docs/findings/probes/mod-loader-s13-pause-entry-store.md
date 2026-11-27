@@ -59,3 +59,17 @@ because it only depends on the records' `active` field (`+0x514c`): records 2..4
 Records 10, 12, 16 and 21+ are not active. Probe values on the day-16 save: Louie 7 points, Charme 4, Guildmaster 10
 (hearts 1), Woman 7 / 6 / 6 over her three slots, Old Man 10 / 10 / 10 (hearts 1 on the first), Alouette 1, Prime 2.
 The townsfolk copies are not always equal to the first slot.
+
+## The price dial is state 6 in the request machine too
+
+`shop-session-week3` f3112–3841 (Alouette, `b5a8` 1 = a request, "a treasure"): `0x730b534` runs 1, 2, 3 (the item
+list), 4, 5, 6 (the dial: f3494–3568), 15 (decision), 7 (accept), 10, 12. State 6 is the dial for kinds 0 and 2 as
+well (customer-service-haggle-RE.md), so "state == 6" = "the player is setting a price" for kinds 0 / 1 / 2.
+
+## One texture per glyph, and addresses come back
+
+Retail's text builds one D3D texture per glyph (`0x47cf22`, 200 cached at `0x73dde44`, eviction by age) with plain
+`CreateTexture`, and frees UI file textures at scene changes (`0x4718d2` / `0x471905`). A tool that keys anything on
+texture pointers (the mod loader's texture → path map) must drop an entry when the device creates a new texture at
+that address, or a glyph inherits a freed file texture's identity.
+
