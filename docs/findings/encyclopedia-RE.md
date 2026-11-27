@@ -43,8 +43,10 @@ category appears; undiscovered ones show one `-2` placeholder + the "？？？"
 name).  Completion% = `comp_num / comp_den` = discovered / total-catalog.
 
 **Discovery store** (per working bank, byte `0x279d8` = dword `0x9e76`, 100
-records × 0x12 dwords): `+0` category key, `+4` catalog count, `+8+subindex`
-discovered flag (set by `FUN_0049126b` on first acquisition — the only
+records × 0x12 dwords): `+0` category key, `+4` catalog count, `+7+subindex`
+discovered flag (**probe 2026-11-27, mod-loader S11**, pause-encyclopedia f1990: category 0 lists items 1, 2, 3 and
+bytes +8 +9 +10 are set; category 2 lists 202 and byte +9 is set — IDA `sub_49126B` `+7+sub`; this line said
+`+8+subindex` before; subindex 0 is the "???" record, so +7 is never a flag) (set by `FUN_0049126b` on first acquisition — the only
 persistent part; key/count are recomputed from the item DB each setup).
 (`save_bank.h` previously mislabeled this region "RANKING summary".)
 
