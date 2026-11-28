@@ -53,6 +53,14 @@ yesterday's `days`.
 
 The order's item is a KIND index: name at `0x6a5db98 + 76·kind + 32` ("scarves", "bracelets"; plural only).
 
+### An order on its day: slot → visit queue
+
+Measured on `order-return-sale` (Louie's 2 scarves): at the opening f6454 (`cc08` 10 → 4) slot 0's active flag goes
+1 → 0 and the queue `0x730aca0` (count `0x730ac98` = 2) holds `{2, 0, 3, 5, 2, 0}` / `{15, 17, 0, 0, 0, 0}` — record =
+{customer, roster slot, kind, order kind, **qty, days**} (the loader's binding had the last two swapped). Visit order
+`0x730b1a8` = 1, 0: visit p serves `queue[order[p]]`. `0x730b528` (visits started) reads 1 from f6601 (customer 15
+walks in), 2 from f7022 (Louie, `b5a8` 4), 3 at f8258 after he left. Until then the order exists only in the queue.
+
 ## What a town trip costs
 
 Two words: the period `bank dword 0xb0fc` (0 morning .. 3 evening; 4 ends the day) and an **owed stop**
