@@ -92,7 +92,7 @@ Measured (`tests/mods/time_log` in the loader repo):
 
 ## Leads (code only, not measured)
 
-- **The ending's clear-data save writes save slot 0.** The credits function (all_ida.c:19070..19106, counter
+- **(Moot: `0x41ee24` is the dead mode-3 staff roll, engine-quirks §170; see `mod-loader-s15-save-pickers.md`.) The ending's clear-data save writes save slot 0.** The credits function (all_ida.c:19070..19106, counter
   `0x76b96c` ≥ 6244) asks once (`0x434ed2`); Yes sets header word `0x56e5788` = 1, the work bank's byte
   `0x450f429` = 1 and calls the save commit `0x4905a8(0x438b1e0)` — the WORK slot index (0) used as the save slot —
   whatever bank 0 holds; No commits the header only (`0x4905a8(-1)`).
