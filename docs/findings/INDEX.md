@@ -10,6 +10,13 @@ Table of contents for the durable reverse-engineering writeups in `docs/findings
   byte-identical. Index + per-twin VAs: `../chantelise-foss/docs/findings/engine-overlap.md`. A
   Recettear fix in a shared fn is a lead there, and vice versa.
 
+## Steam Deck / Proton
+
+- **Steam Deck** (2026-12-05, `../recettear-mod-loader/docs/STEAMDECK.md`): Valve "Playable", runs on Proton
+  Experimental 11 with no compat tool set; retail's speed = the panel refresh below 60 Hz (engine-quirks §171);
+  Proton's d3d8 = wined3d unless `PROTON_DXVK_D3D8=1`; the agent workflow (`tools/deck/deck`: screenshots, input,
+  refresh, power) for any sibling project.
+
 ## How the docs layer
 
 - **`memory/MEMORY.md`** (auto-memory) — *pointers*. Short index entries that

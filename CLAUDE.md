@@ -118,6 +118,8 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
 - **Terse prose** (user policy 2026-06-21, revertible): telegraphic responses, docs and
   commits; code, hex, identifiers, paths, numbers and gate expressions verbatim.
   Reasoning depth stays.
+- **Subagent briefs carry the call budget:** no tool call blocks > ~4 min, no idle wait > ~4 min; long jobs
+  detached + polled in ≤ 3 min steps (global prompt-cache rule).
 - **Batch** independent tool calls in one turn. Delegate mechanical/search work to
   subagents; keep RE interpretation, parity adjudication and cross-subsystem decisions
   (`docs/AGENT-WORKFLOW.md`, R1/R2/R3).
@@ -147,6 +149,7 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
   - viewer: `docs/plans/trace-studio-v3.md`
   - legacy trace workflow: `docs/trace-workflow.md`, `docs/flow-trace-cheatsheet.md`
 - **Docs ownership:** `docs/DOCUMENTATION.md`.
+- **Steam Deck:** `../recettear-mod-loader/docs/STEAMDECK.md` (workflow + results; `tools/deck/deck` there).
 - **Mod loader for retail (sibling repos):** `../recettear-mod-loader` (d3d8.dll proxy + LuaJIT; its
   `docs/ENGINE-MAP.md` points here) and `../recettear-mods`. Engine facts they need get recorded HERE.
 - **Agent-era cleanup record:** `docs/archive/2026-10-13-agent-era-cleanup.md`.

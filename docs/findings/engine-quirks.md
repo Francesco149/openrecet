@@ -5349,6 +5349,17 @@ over ending-week5-paid, bossrush-obsidian-ending, title-extras, endless-first-da
 (2026-11-19) saw only 0..2, 6..9, 0xb, 0xd..0xf. The English ending goes through mode 7 (FUN_0049db8a). Its skip flag
 DAT_09643570 has no writer either. Ported for structure (`scene_staff_roll_tick`).
 
+## 171. The game's speed is the Present rate when the compositor throttles Presents (Steam Deck, 2026-12-05)
+The tick 0x47be92 renders + Presents once per tick and keeps only `leftover = delta % tick` (no catch-up past one
+tick; winmain-and-bootstrap.md §dispatch). Under gamescope (SteamOS Game Mode) a Present blocks until its vblank at
+the panel rate and at Steam's frame limiter, whatever the game's vsync, so retail ticks at the refresh: measured on
+a Deck LCD, Proton Experimental 11, retail's own d3d8 path (mod loader `backend=d3d8` passthrough, used only to read
+the tick counter): **39.5 ticks/s at 40 Hz, 49.9 at 50, 59.7 at 60, 31 under a 30 fps limit**. Any vsync'd display
+below 60 Hz does the same (a 50 Hz monitor on Windows: 50 ticks/s). A delay under one tick is absorbed (render +
+block < 2 ticks keeps the grid), which is what the mod loader's `core/pace.c` uses to keep 60 ticks/s while
+presenting only the last tick before each vblank. Workflow + numbers: `../recettear-mod-loader/docs/STEAMDECK.md`.
+The port's loop must not tie its sim to the Present either.
+
 ## x87 precision: CW 0x027F, spill-only rounding (2026-10-13)
 Retail runs in-game with x87 CW 0x027F (53-bit precision; measured under rhost on Win11
 and wine). MSVC6 keeps FP intermediates in ST0 and rounds only where it spills to memory
