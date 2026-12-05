@@ -2,6 +2,14 @@
 
 Table of contents for the durable reverse-engineering writeups in `docs/findings/`.
 
+## Sibling game on the same engine
+
+- **Chantelise** (`../chantelise-foss`, 2026-12-05): same EGS engine. 1,332 Chantelise fns have a
+  Recettear twin (static D3DX8 / libpng / zlib / CRT ~100 %; game code ~24 % of bytes, same struct
+  offsets); same archive format (`tools/extract/data-bin.py` reads it unchanged); `.data1`
+  byte-identical. Index + per-twin VAs: `../chantelise-foss/docs/findings/engine-overlap.md`. A
+  Recettear fix in a shared fn is a lead there, and vice versa.
+
 ## How the docs layer
 
 - **`memory/MEMORY.md`** (auto-memory) — *pointers*. Short index entries that
