@@ -52,9 +52,12 @@ python3 tools/rhost/rhost.py headless-check --real --target win -j 10           
 python3 tools/rhost/rhost.py snap-check [SCEN..|--only RE] --target wine -j 12      # savestate self-test: restore + replay reproduces state
 python3 tools/rhost/rhost.py skip-check 414ee2 [SCEN..] --target wine -j 8           # is skipping this render function invisible to game state?
 python3 tools/rhost/rhost.py skip-check 414ee2 --only '^hire-griff$' --dump-at 1800  # a DIFF: state_f*.rhs of both variants kept, the `rhost.py diff` lines printed
+python3 tools/rhost/rhost.py skip-check 414ee2 --mask 76b750:76b7b0,64c514:64da38,649588:649d08 --target wine  # THE gate when the render skip (rd default) or its mask changes
 python3 tools/rhost/rhost.py run house-idle --frames 200 --extra=" --d3d-probe"     # re-record the real adapter's answers → gen_dev_ref.py
 ./rd …                                                              # the driver on top of --live: tools/drive/README.md
 ```
+**Gates after touching rhost:** `headless-check --target wine`; `headless-check --real --target win` (core changes);
+`snap-check --target wine`; the masked `skip-check` above when the render skip or its mask changes.
 - `--headless` (`rh_dev.c`): retail gets fake Direct3D 8 / DirectMusic / DirectShow / DirectInput objects living in the
   DEV region (`0x40000000..`); adapter answers come from `rh_dev_ref.h` (the reference machine's, by `--d3d-probe`);
   the window is message-only. Gate: `headless-check` — **100/100 IDENTICAL to the real-device goldens** (per-tick
