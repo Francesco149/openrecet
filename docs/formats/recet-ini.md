@@ -120,6 +120,34 @@ engine revision. Our port matches the engine: keys that aren't in
 the active read set are silently ignored, just like
 `GetPrivateProfileIntA` ignores missing keys.
 
+## The Configuration Tool (`custom.exe`) — labels ↔ keys
+
+Steam's second launch option.  Its one dialog (resource DIALOG 101, "Recettear Configuration") edits this file.
+Measured 2026-12-06 (wine, one key set to 1 at a time, the checkbox read back):
+
+| control | key | note |
+|---|---|---|
+| Screen Mode: Fullscreen / Windowed | `winmode` | 1 = Windowed |
+| FPS Limit (Set low if game runs slow): 60 / 30 / 20 / 12 / 6 | `fps` 0..4 | |
+| Screen Resolution: 640×480 / 800×600 / 1024×768 / 1280×960 | `screen` 0..3 | |
+| Show FPS Counter | `dispfps` | **inverted**: ticked ⇔ `dispfps=0` |
+| Save Window Location | `windowpos` | |
+| Dungeon-only: Don't display trees outside of map | `usetree` | |
+| Dungeon-only: Use simple models in dungeons | `easydisp` | (`_s.x` meshes; also sets `bgnodisp`) |
+| Dungeon-only: No light processing in dungeon maps | `nolight` | |
+| Dungeon-only: Don't use fog | `usefog` | |
+| Universal: Disable complex lights | `uselighttex` | |
+| Universal: Lower resolution map textures | `texlevel` | |
+| Universal: Disable mipmaps | `usemipmap` | |
+| Universal: Disable screen effects | `sfnouse` | |
+| Store-only: No light processing in store | `nolight_s` | |
+| Store-only: Don't draw people outside the store | `toorioff` | |
+| Reduced processing mode | `s_easydisp` | gameplay too: kill EXP without orbs (`probes/easydisp-levelup.md`) |
+| Control Configuration: Keyboard / Gamepad, Skill Hotkeys | `[option] padNM` / `skillNM` | |
+
+`texmode`, `mapmode`, `demomode` have no control.  The mod loader's launcher replaces `custom.exe` (original kept as
+`custom.exe.rml-orig`) and offers these rows itself, minus the ones its Display / pacing settings supersede.
+
 ## Path resolution
 
 **Engine:** `_splitpath(argv[0], drive, dir, fname, ext)` then
