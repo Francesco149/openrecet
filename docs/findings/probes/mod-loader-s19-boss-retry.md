@@ -37,3 +37,10 @@ to a test). Loader test: `../recettear-mod-loader/tests/lua/boss_retry.lua`.
 - `0x438b1e8` (the floor timer) is **not** reset by this reload (23,394 after it, ~14.2k ticks after 5F was reached):
   not a "new floor" signal for a same-floor reload.
 - Left as found, the party standing idle is wiped again by the boss (no input after the cut): the sequence repeats.
+
+## A gold change mid-trip changes `dungeon0-wipe`'s replay (cause not traced)
+- Rebalance's Dungeon Insurance takes 500 pix (bank `+12`) on the first dungeon tick after the guild (f1032). With it,
+  `dungeon0-wipe` no longer wipes: at f5179 the party stands on Hall of Trials 1F with HP 16 / 20 (`0x438be98` = 0).
+  Same mods with the fee set to 0, or no mods at all: the wipe at **f2604** (3 runs). So something in the trip reads
+  gold (directly or through a draw count) — not traced. Movie-driven captures that need the wipe put the gold back one
+  tick after the fee (the loader's showcase `plan_ins.lua`).
