@@ -44,6 +44,24 @@ The pad default table is `0xb` bytes per controller × 2 controllers
 indexes 0..8). The stride-padding bytes (0x0d, 0x1f, 0x30, 0x31) are
 dead storage.
 
+### Pad codes
+
+The poll `0x47b73c` turns each device into 20 "pressed" entries: joystick j (0..3) entry i gets code
+`0x27 + 20·j + i` and a binding matches when its value = code + 1.  So for the first pad: **40 / 41 / 42 / 43** = Up /
+Right / Down / Left (POV hat, or the left stick past ±500 of ±1000), **44 + n** = DirectInput button n (n < 16).
+Values 1..40 are keyboard keys (DIK table `0x5cbc2f`); a value ≤ 40 never matches a pad.  Only X/Y and the POV are
+read: no right stick, no triggers (Z / Rz axes).
+
+Slot order (the Configuration Tool's labels): Up, Right, Down, Left, Confirm/Action, Cancel/Skill, Item Details/Skill
+Select, Camera Change, Pause Menu, then Skill 1..5.
+
+An Xbox pad — and Steam Input's virtual pad on the Steam Deck under Proton — enumerates A B X Y LB RB View Menu L3 R3
+as buttons 0..9.  Measured 2026-12-06 (wine 11.23, a uinput Xbox 360 pad, the loader's `mod.input.pad()` = the poll's
+mask): the defaults `pad10..18 = 40..48` give A → `0x10`, B → `0x20`, X → `0x40`, Y → `0x80`, **LB → `0x100` (Pause
+Menu)**, RB / View / Menu / L3 / R3 → nothing (skills unbound); `pad18=51 skill10..14=48,49,50,52,53` gives Menu →
+`0x100`, LB / RB / View / L3 / R3 → `0x200..0x2000`.  The owner saw pause on L on the Deck (same order).  The mod
+loader's launcher offers that second layout as "Recommended buttons".
+
 ### `[setup]` — display / render / misc (25 active keys)
 
 | key         | default | engine field      | notes |
