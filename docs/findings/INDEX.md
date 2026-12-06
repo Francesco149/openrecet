@@ -212,7 +212,7 @@ observed in the running game; anything read from code only is a lead. Named stat
 
 | Doc | Covers | Last touched |
 |-----|--------|--------------|
-| [audio-backend.md](audio-backend.md) | DirectMusic 8 backend — init, BGM track-swap, sin-curve volume fade, per-tick fade animation. | 2026-05-21 |
+| [audio-backend.md](audio-backend.md) | DirectMusic 8 backend — init, BGM track-swap, sin-curve volume fade, per-tick fade animation; BGM loops under wine / Proton (silent passes, mid-track resume). | 2026-12-06 |
 | [audio-trace-diff.md](audio-trace-diff.md) | Detecting sound divergences from traces — port/retail audio.jsonl schema, the three sound-trigger hooks, `tools/audio_diff.py` (identity+count, phase/load-skew-immune). | 2026-06-10 |
 
 ## Loaders / formats

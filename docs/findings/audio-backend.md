@@ -503,3 +503,19 @@ In rough order of impact:
    never fires in the current Steam build. If a future build sets that
    flag, the port needs to add the call back; for now it's a documented
    omission.
+
+## Under wine / Proton (measured 2026-12-06, Steam Deck, Proton Experimental 11)
+
+Retail's BGM scheme (wave segments, `SetRepeats(0xffffffff)`, primary `PlaySegmentEx` flags 0, no rewind) meets
+two wine dmime gaps (`dlls/dmime`: `segment.c`, `segmentstate.c`, `performance.c`):
+- a segment loaded from a `.wav` gets `mtLength = 1`, loop points 0-0 (`GetLength` / `GetLoopPoints` read back
+  on all 21 BGM segments);
+- every pass is a `DMUS_PMSGT_WAVE` → `IDirectSoundBuffer_Play(buf, 0, 0, 0)` on the segment's one buffer,
+  delivered `latency` ahead. If it lands while the last pass still plays it is a no-op, so the whole pass is
+  silent (close.wav: 48.4 s music, 48 s silence, music…). The first pass started 109 ms late against the schedule,
+  so the first repeat always loses. `EndPlay` stops the buffer without a rewind: after a scene change the track
+  resumes where it stopped (title from 43 s).
+
+Native DirectMusic loops gaplessly and starts every play at 0. The port's own backend doesn't use this path.
+Workaround in the mod loader: `../recettear-mod-loader/core/bgmloop.c` (explicit length + loop points; a
+dsound `Play` hook that rewinds BGM-sized buffers). Details + measurements: `../recettear-mod-loader/docs/STEAMDECK.md`.
