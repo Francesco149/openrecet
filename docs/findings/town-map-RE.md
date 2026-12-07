@@ -455,6 +455,11 @@ site that sets, charges or reads them, and the totals measured on four scenarios
 Destinations by the map's own labels (probe `town-rounds-week3`): 0 Recettear, 1 Market, 2 Town Square, 3 Merchant's
 Guild, 4 Pub, 5 Chapel, 6 Adventurer's Guild.
 
+## 5d. Place scenes and a mod's extra place (2026-12-07)
+
+Modes 13 / 14 / 15 (Chapel / Square / Pub) and the unused, complete mode 16; adding an 8th place: 
+[probes/mod-loader-s21-town-location-events.md](probes/mod-loader-s21-town-location-events.md).
+
 ## 6. Live-check residue (Frida/capture confirmations — not blockers)
 
 The static RE is internally consistent; these would *confirm* details and are cheap to fold

@@ -62,7 +62,7 @@ lecture. On a new loop the day-1 tutorial does not run (§3), but the lecture do
   reloaded from `[ebp-0x2c]` for the second pass and `free`d (`0x5036af`) at `0x46f190`.
 - Compile: two passes over the source. Pass 1: any `;` in a line → **MessageBoxA syntax error** (blocking).
   Pass 2: one line → 12-byte triplets `{fn, a1, a2}` at `0x735f4f8` (room ≈ 2000). `msg:a:b:text`
-  (a, b = **single digits** at +4 / +6) → SPEAKER `0x46d9f3`(a, b) + SHOW `0x46d97b`(row_start, rows)
+  (a = **one digit** at +4; b read by `atoi` at +6, may be 2 digits — S21) → SPEAKER `0x46d9f3`(a, b) + SHOW `0x46d97b`(row_start, rows)
   [+ WAITKEY `0x46d93c` for `<KEY>`] [+ CLEAR `0x46d9e1` for `<C>`] [+ WAIT `0x46dcd6`(10) for `<W>`];
   the text goes to rows `0x73652b8 + 256·r`, a new row per `<BR>` (1000 rows = `0x3e800` bytes). No other
   command touches game state (keyword list: color, bgset, polybg, bgscroll, rmb, windowset, windowpos,
