@@ -151,3 +151,19 @@ Order: a1 → a2 → c1 (cheapest visible win) → b1 → a3 → b2 → b3.
 - Node 7: draw, nav (row 0), select; `0x5fd5e4` overwritten with nothing else reading it.
 - `0x4346bf` on a missing `iv/` path (S17 open); a CRLF-less mod source (expected: msg overrun).
 - Command-index branching (`0x73a6bd4`) mid-script.
+
+## Live (mod-loader S23, 2026-12-07, wine, `rml` + summoners 0.3.0)
+
+- **The map init `0x49de20` runs on the stage-load thread** (`0x45293d` case 8, then `0x4735ad`), not in the map tick:
+  an engine-thread hook never sees it. Writing count 8 / map-pos / state / layout from the engine tick once the load
+  is done (count back at 7) works: node 7 draws (row 10 label), navigates, selects.
+- Grid: row 0 = 7 makes Up from any row-1 place land on 7 (retail wraps Up to row 4 = home): changes retail navigation
+  (a replayed movie walked into node 7). Row 4 / column 1 (`0x5fd620 + 4·13`, retail −1) = Down from home, Up from the
+  Chapel only.
+- Select pre on `0x49e2fe` (sel 7 → skip, mode 16, `0x6a5d400` / `0x6a5d404` = 0): scene 16 loads `bmp/ivent/bg_hiro1.bmp`
+  (replaceable), render lit with the imm `0x45e377` = 0xffffffff; Z / the mod's own fade → owed stop set, mode 8.
+- A mod script by **redirecting the compiler's loose `fopen` (`0x46de1f`, `[esp]` = path)** to a file the mod wrote:
+  compiled and run like retail's (`msg:a:30..32` nameplates, mid-script `chr:N:grp` swaps, `<KEY><W><C>`). The keyword
+  table keeps the colon on argument-less keywords (`skipon:` `skipoff:` `lightoff:` `windowset:` `holdmusic:` `end:`):
+  a bare `skipon` line = the compiler's modal box. `end:`'s header seen byte (`0x56e5790 + 60·20 + 1`) put back → 0.
+- `0x468d22(id << 6)` from the engine tick between scripts: storage +1 (Poison Crystal), saved as retail's.

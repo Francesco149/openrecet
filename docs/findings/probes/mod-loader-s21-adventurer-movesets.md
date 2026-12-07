@@ -157,3 +157,15 @@ Per guest:
   reads of `0x5ce520` / `0x5c5060` from the unpacked exe.
 - Not checked: donor voices on screen / audio; Charme's counter with a donor sprite; Louie-slot jump patches; enemy
   chr of boss types 25 / 27 / 28 / 41.
+
+## Live (mod-loader S22, 2026-12-07, wine, summoners 0.3.0)
+
+- Charme slot → donor Caillou (imm32 `0x437313` = 28, imm8 `0x474b9d` = 28): chr 28 at floor load, Caillou's attack /
+  charge / explosion with the guest's overlay on chr 28; SP row copied (`{5,5,5,25,5}`), skill count 5 at Lv 40 after
+  the stage load. Revert restores bytes + rows.
+- Replacing Louie's state 2 (`0x49831c`) by a Lua script (typed pre, `ctx.blocked`, the script increments `+3732`):
+  records spawn through `0x44376a(party, kind, −1)` (seq `0x6a46fb8` +1 per call); kind 34 (spin) and 81 (wave) work
+  from state 2; the crit beat's hit-stop `0x438bed8` = 30 freezes `+3732` for 30 ticks.
+- Record velocity rotated after spawn (`+0x68` / `+0x70`): kinds 81 and 82 fly along the new vector (fans).
+- Caillou's explosion skill draws its fire from the skill function itself (overlays), not the record: remapping only the
+  record kind (96 → 81) leaves the fire visible.
