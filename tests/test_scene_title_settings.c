@@ -24,6 +24,7 @@
 #include "scene_title.h"
 #include "audio_fade.h"
 #include "settings.h"
+#include "save_io.h"     /* save_io_set_write_dir — sandbox the exit-save write */
 
 /* Convenience: fresh-boot 4-slot menu (NEW_GAME, RANKING, OPTIONS, EXIT). */
 static void mk_menu(scene_title_menu_t *m) { scene_title_menu_init_fresh(m); }
@@ -34,6 +35,7 @@ static void setup(scene_title_anim_t *a, scene_title_menu_t *m)
 {
     audio_fade_reset();
     settings_reset();
+    save_io_set_write_dir("/tmp");   /* a dirty exit commits save.dat: never into the cwd */
     scene_title_anim_init_fresh(a);
     mk_menu(m);
 }

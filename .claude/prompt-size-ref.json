@@ -1,0 +1,83 @@
+{
+ "claudemd": {
+  "/opt/src/openrecet/CLAUDE.md": 9888
+ },
+ "claude-vscode": {
+  "tools": {
+   "Agent": 8039,
+   "Bash": 5285,
+   "Edit": 1453,
+   "Read": 2863,
+   "Skill": 3372,
+   "ToolSearch": 2563,
+   "Write": 984
+  },
+  "system": {
+   "You are an agent working with the user toward their goals,": 2025,
+   "__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__": 34,
+   "When you use a pronoun for someone \u2014 the user or anyone else": 357,
+   "For actions that are hard to reverse or outward-facing, conf": 520,
+   "You must treat information you learn about the user and thei": 424,
+   "# Session-specific guidance\n - When the user types `/<skill-": 662,
+   "# Environment\n - The most recent Claude models are the Claud": 749,
+   "# Context management\nWhen the conversation grows long, some": 280,
+   "When you have enough information to act, act. Do not re-deri": 277,
+   "Do build original games, games in a genre or with similar me": 265,
+   "WebSearch takes a `mode`. Use \"standard\" by default: it is t": 423,
+   "# VSCode Extension Context\n\nYou are running inside a VSCode": 3437
+  },
+  "deferred": [
+   "CronCreate",
+   "CronDelete",
+   "CronList",
+   "DesignSync",
+   "EnterPlanMode",
+   "EnterWorktree",
+   "ExitPlanMode",
+   "ExitWorktree",
+   "McpTaskCheck",
+   "Monitor",
+   "NotebookEdit",
+   "PushNotification",
+   "SendMessage",
+   "TaskStop",
+   "WebSearch",
+   "mcp__claude-vscode__getDiagnostics"
+  ],
+  "deferred_chars": 394,
+  "mcp": {},
+  "skills": 1859,
+  "skill_names": [
+   "agy",
+   "anthropic-skills:docx",
+   "anthropic-skills:pdf",
+   "anthropic-skills:pptx",
+   "anthropic-skills:xlsx",
+   "claude-api",
+   "claude-approvals",
+   "code-review",
+   "dataviz",
+   "fewer-permission-prompts",
+   "higgsfield",
+   "init",
+   "keybindings-help",
+   "loop",
+   "plugin-authoring",
+   "run",
+   "security-review",
+   "ship-local",
+   "simplify",
+   "steward",
+   "update-config"
+  ],
+  "agents": 1484,
+  "agent_names": [
+   "Explore",
+   "Plan",
+   "general-purpose"
+  ],
+  "total": 37749,
+  "entrypoint": "claude-vscode",
+  "source": "/home/headpats/.claude/projects/-opt-src-openrecet/a92a4b99-41a1-4957-a6a5-f47cbabc2666.jsonl"
+ }
+}
