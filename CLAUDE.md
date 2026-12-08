@@ -124,7 +124,7 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
   subagents; keep RE interpretation, parity adjudication and cross-subsystem decisions
   (`docs/AGENT-WORKFLOW.md`, R1/R2/R3).
 - **Commits:** in logical units, without being asked. Master only, no branches. Push
-  only when asked, except the daily build's push (`tools/ci/daily_build.py`). The pre-commit hook (`core.hooksPath=tools/git-hooks`) regenerates
+  master whenever there are commits (owner rule 2026-12-08; the daily build's push stays, `tools/ci/daily_build.py`). The pre-commit hook (`core.hooksPath=tools/git-hooks`) regenerates
   STATUS / port-ledger / port-debt and runs the Python / C suites when those change.
 - **Knowledge in `docs/`.** `FRONT.md` holds only open work; resolved arcs move to
   `PROGRESS.md` or findings in the same edit. Archive, don't delete prose
