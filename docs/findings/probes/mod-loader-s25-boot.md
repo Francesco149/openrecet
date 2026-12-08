@@ -18,11 +18,13 @@ live, not read from the code.
 ## Dungeon
 - The actor table `0x76b970` holds enemies only (15 on a Jade Way floor layout: types 0 / 1 / 6 on the Catacombs' 1F);
   the party is not in it.  Writing an actor's x (`+0x3f0`) / z (`+0x3f8`) moves it at once (AI carries on from there);
-  HP `+0x42c` can be refilled from `+0x434`.  The leader: x `0x56da1d8`, z `0x56da1e0`, yaw `0x56db05c` (π = facing −x).
+  HP `+0x42c` can be refilled from `+0x434`.  The leader: x `0x56da1d8`, z `0x56da1e0`, yaw `0x56db05c`.
 - Invulnerability ticks `0x56db0f4` rewritten to 30 every tick: no hit reaction, damage numbers still show on enemies.
-- [obs] Louie's second skill (action `0x56db048` = 5) lasts 30 ticks (5/0 … 5/29); SP cost row `0x5ce520` = 5 / 5 / 5.
-  With the summoners mod's Arche on his slot the state runs and SP is spent, but no wave was visible in wine captures
-  (854×480 and 1080p, Catacombs 1F) — open on the mod's side.
+- Facing: yaw `0x56db05c` = π/2 after a walk Left, 3π/2 after a walk Right on the Catacombs' floors (the camera, and
+  so the world direction of "left", differs per floor: on 4F Left = +x).  The sprite's left / right follows the walk,
+  the attack follows the yaw: writing the yaw alone leaves the sprite facing one way and the hits going another.
+- Louie's second skill (action `0x56db048` = 5) lasts 30 ticks (5/0 … 5/29); SP cost row `0x5ce520` = 5 / 5 / 5.  It
+  throws its wave along the yaw (earlier note "no wave visible" = the yaw had been written sideways: retracted).
 - [obs] Caillou's fifth skill (pad mask `0x2000`): a white fade, then the party stands elsewhere on the same floor.
 - [obs] Jade Way's story event with the kimono girl ("??") fires on a dungeon variant built on Jade Way too (seen on the
   Catacombs after `dungeon.warp`, save `guild-roster-8`): the base dungeon's floor events are not suppressed.
