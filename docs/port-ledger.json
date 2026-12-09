@@ -21130,6 +21130,7 @@
     "src/record_hit.c",
     "src/scene1_combat_sm.h",
     "src/scene1_counter_menu.c",
+    "src/scene1_dialogue_run.c",
     "src/scene1_per_frame_open.c",
     "src/scene1_per_frame_open.h",
     "src/scene1_player_ctrl.c",

@@ -21,6 +21,7 @@ python3 tools/rhost/rhost.py run X --hook shadow:haggle_decide # port vs retail 
 python3 tools/rhost/rhost.py portshots X --at 800,848       # retail | port screenshots, side by side
 python3 tools/rhost/rhost.py portshots X --at 0:30000:3000 --rank   # a sweep, worst frames first
 python3 tools/rhost/rhost.py portcensus X                  # per table-A / B type, the frames it goes live (which frames a render arm draws in)
+python3 tools/rhost/rhost.py portse X                      # sound: retail's SE pump plays (FUN_00499c63) + file / voice plays (FUN_0049933c) vs the port's --audio-trace, per-SE count diffs + first mismatch
 python3 tools/rhost/rhost.py portframes X --at F             # every loaded model's frame tree, retail heap vs port --model-dump
 python3 tools/trace_studio_v3/orv3_draws.py CAP 0 --worlds   # every draw's WORLD (indexed too) — line a capture up against the port's d3d.jsonl
 python3 tools/trace_studio_v3/up_diff.py PORT_D3D F CAP      # the UP draws (sprites, glyphs, 2D) value for value: port d3d.jsonl (portshots --port-d3d) vs retail (run --d3d --cap F-1:1)
@@ -163,8 +164,9 @@ A trace may carry recet.ini overrides as a header op `{"ini": "setup.s_easydisp=
 thread through a helper thread's SetThreadContext) and logs each write to `watchwrite.log`:
 `ww fN VA=newvalue eip=<after the store> < return addresses` (the EBP chain); `--ww-frames A:B`
 limits the log. `--watch-exec VA[,..]` shares the 4 registers: an execute trap logs
-`wx fN VA eax= ecx= edx= esi= edi= < callers` each time the instruction runs (a function's
-path: trap its branch targets). The traps don't touch retail memory; `run` fetches the log.
+`wx fN VA eax= ecx= edx= esi= edi= a1= a2= [s1="text"] < callers` each time the instruction runs (a1 / a2 =
+[esp+4] / [esp+8], the first stack args at a function entry; s1 = a1 as a string when it points at text; a function's
+path: trap its branch targets). `portse` builds on it (the SE stream). The traps don't touch retail memory; `run` fetches the log.
 
 `portblock` compares, at one frame, retail's `--dump-at` memory against the port's
 `--block-dump` (src/state_va.c): the party block, the actor table, the stage objects,

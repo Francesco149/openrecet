@@ -1809,6 +1809,83 @@ def cmd_portanchors(a):
     return 0 if i0 is None and first_name is None and len(R) == len(P) else 1
 
 
+def se_ids():
+    """SE slot -> resource id (src/audio_se_names.c, the table retail's FUN_004994f3 scans)"""
+    t = open(os.path.join(ROOT, "src", "audio_se_names.c")).read()
+    body = t[t.index("audio_se_resource_ids"):]
+    body = body[body.index("{") + 1:body.index("};")]
+    return [int(x, 0) for x in re.findall(r"0x[0-9a-fA-F]+|\b\d+\b", re.sub(r"/\*.*?\*/", "", body, flags=re.S))]
+
+
+def cmd_portse(a):
+    """port vs retail sound effects on the same flat trace: retail's SE pump play FUN_00499c63(slot) and the
+    file / voice play FUN_0049933c(path) (execute traps, `--watch-exec`), the port's --audio-trace se_play
+    events. Prints per-SE counts that differ (with the first frames) and the first sequence mismatch."""
+    import collections
+    name = a.scenario
+    tr, save = scenario_inputs(name)
+    a.flatten_out, a.dump_at = True, None
+    a.extra = ((a.extra or "") + " --watch-exec 499c63,49933c").strip()
+    batch, bdir, res, _ = run_batch(a, [(name, tr, None, save)], "portse-retail",
+                                    fetch=("rhost.log", "trace.flat.jsonl", "watchwrite.log"))
+    frames = int(res.get(name, {}).get("frame", "0")) or 120000
+    wl = os.path.join(bdir, name, "watchwrite.log")
+    if not os.path.exists(wl):
+        print("retail wrote no watchwrite.log"); return 2
+    ids = se_ids()
+    norm = lambda p: p.replace("\\", "/").lower()
+    R = []
+    for l in open(wl, errors="replace"):
+        m = re.match(r"wx f(\d+) (00499c63|0049933c) .* a1=([0-9a-f]{8})(?: a2=\S+)?(?: s1=\"([^\"]*)\")?", l)
+        if not m:
+            continue
+        f = int(m.group(1))
+        if m.group(2) == "0049933c":
+            R.append((f, "file " + norm(m.group(4) or "?")))
+        else:
+            slot = int(m.group(3), 16)
+            R.append((f, f"se {slot:3d} id{ids[slot] if slot < len(ids) else -1:04x}"))
+    pdir_l = run_port(a, batch, bdir, name, save, os.path.join(bdir, name, "trace.flat.jsonl"), frames,
+                      extra=("--audio-trace", "{pw}\\audio.jsonl"), fetch=("audio.jsonl",))
+    pa = os.path.join(pdir_l, "audio.jsonl")
+    if not os.path.exists(pa):
+        print("port wrote no audio.jsonl"); return 2
+    P = []
+    for l in open(pa, errors="replace"):
+        try:
+            e = json.loads(l)
+        except ValueError:
+            continue
+        if e.get("kind") != "se_play":
+            continue
+        slot = e.get("slot", -1)
+        P.append((int(e["frame"]), "file " + norm(e.get("name", "")) if slot < 0 else
+                  f"se {slot:3d} id{ids[slot] if slot < len(ids) else -1:04x}"))
+    R.sort(); P.sort()
+    # the frame label: retail's g_frame inside a tick vs the port's tick_label(); measure the offset on the common prefix
+    n = min(len(R), len(P))
+    k = next((i for i in range(n) if R[i][1] != P[i][1]), n)
+    offs = collections.Counter(P[i][0] - R[i][0] for i in range(k))
+    print(f"SE events: retail {len(R)} / port {len(P)} (frames ..{frames}); same order for the first {k}; "
+          f"frame offset (port-retail): {dict(offs.most_common(4))}")
+    if k < n:
+        print(f"first mismatch #{k}: retail f{R[k][0]} {R[k][1]} / port f{P[k][0]} {P[k][1]}")
+    elif len(R) != len(P):
+        x = (R if len(R) > len(P) else P)[n]
+        print(f"first mismatch #{n}: only {'retail' if len(R) > len(P) else 'port'} has f{x[0]} {x[1]}")
+    cr, cp = collections.Counter(x[1] for x in R), collections.Counter(x[1] for x in P)
+    fr, fp = collections.defaultdict(list), collections.defaultdict(list)
+    for f, key in R: fr[key].append(f)
+    for f, key in P: fp[key].append(f)
+    diff = sorted((key for key in set(cr) | set(cp) if cr[key] != cp[key]), key=lambda x: -abs(cr[x] - cp[x]))
+    for key in diff[:40]:
+        print(f"  {key:44s} retail {cr[key]:5d} port {cp[key]:5d}   retail f{fr[key][:4]} port f{fp[key][:4]}")
+    if len(diff) > 40:
+        print(f"  … {len(diff) - 40} more")
+    print(f"logs: {wl}  {pa}")
+    return 0 if not diff and k == n else 1
+
+
 def cmd_portshots(a):
     """visual port↔retail check: retail (rhost --shot-at) and port (--capture-frames) screenshots of the
     same frames on the same flat trace, joined side by side (retail | port) in the batch dir"""
@@ -2726,6 +2803,7 @@ def main():
     p = sp.add_parser("portcensus"); p.add_argument("scenario"); common(p); p.set_defaults(fn=cmd_portcensus)
     p = sp.add_parser("portframes"); p.add_argument("scenario"); p.add_argument("--at", type=int, required=True); common(p); p.set_defaults(fn=cmd_portframes)
     p = sp.add_parser("portanchors"); p.add_argument("scenario"); common(p); p.set_defaults(fn=cmd_portanchors)
+    p = sp.add_parser("portse"); p.add_argument("scenario"); common(p); p.set_defaults(fn=cmd_portse)
     p = sp.add_parser("portstate"); p.add_argument("scenario"); p.add_argument("--va", required=True, help="hex VAs, e.g. 6023a0,438cc08")
     p.add_argument("--context", type=int, default=4)
     p.add_argument("--window", help="FROM:TO: compare only these frames")

@@ -29,11 +29,11 @@ A marker is inventory, not parity; the evidence is the next section.
 
 ## Verified against retail (rhost)
 
-Retail's own code, measured by running every recording (215 scenarios, batch
-`20261124-111453-corpus`) with a breakpoint on each basic block (`findings/retail-coverage.md`):
+Retail's own code, measured by running every recording (223 scenarios, batch
+`20261209-022432-corpus`) with a breakpoint on each basic block (`findings/retail-coverage.md`):
 
 ```
-25,543 / 30,183 game-code blocks executed (84.6%)
+25,664 / 30,183 game-code blocks executed (85.0%)
 ```
 
 | game function (< 0x4a0000) | count | bytes |
@@ -72,8 +72,8 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
   (Lapis 1F..100F, Crystal Nightmare 1F..30F), every boss, every adventurer joining, the story scenes, the ending,
   New Game+, Endless, both Survival modes, Boss Rush. Last gate run **222/222** (160 scenarios, Windows `-j8`,
   2026-11-24); corpus triage identical except legacy traces (below). History: `PROGRESS.md`.
-- **Retail coverage** (`findings/retail-coverage.md`, headline in `STATUS.md`): 84.6 % of the game code's basic blocks
-  run in some recording; every unreached sim function is a debug path or dead code (mapped).
+- **Retail coverage** (`findings/retail-coverage.md`, headline in `STATUS.md`): 85.0 % of the game code's basic blocks
+  run in some recording (223 scenarios, 2026-12-09); every unreached sim function is a debug path or dead code (mapped).
 - **Port source unchanged since d773cbdd (2026-11-24)**; 2026-11-25..12-08 went to mod-loader findings.
 - **What is left** = the open items below: 36 registered PORT-DEBTs (mostly render side), a few known state
   residuals, reachable-but-unrecorded branches, and render / audio parity (checked far less than logic).
@@ -86,8 +86,9 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
    - `scene.c` save bank pinned to 0 (retail: DAT_0438b1e0); `sim.c` loading pump: the legacy `{bgnpcseed}` pin hides
      an unknown draw sequence in retail's primary load (`scene1-rng-stream-parity.md`).
    - FUN_0046c9a2 dialogue `windowpos` handler (box_pos_mode / off) unresolved.
-   - legacy kindless `PORT-DEBT(tag)` markers in `src/` (~60, not in the registry): audit 2026-12-09 → stale ones
-     removed, live ones re-tagged with a kind.
+   - 67 legacy kindless `PORT-DEBT(tag)` markers in `src/` are not in the registry (`findings/port-gaps-2026-12-09.md`
+     §1: 41 stale, 10 cross-refs, the rest live) → delete the stale ones, re-tag the live ones in the registered shape.
+     Live sim: the NG+ / Survival picker lists all slots (retail's FUN_0049b4f4 filters to finished banks).
 2. **Known state residuals** (seen in portstate / portblock, not hashed):
    - INGAME order: retail ticks FUN_00406584 (hand slide) BEFORE the dialogue / choice poll (LABEL_112), the port after
      (choice-box slide countdown 1 ahead, 3 scenarios).
@@ -102,12 +103,18 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
 4. **Legacy traces with Frida-era `{rngseed}` pins** (`day2-save-commit` 62 pins, the `cad868` first-customer family):
    the pins re-seed both sides and can hide divergences → replace with `rd`-authored or `rhost.py record`ed traces;
    `_probe-dayend-rngcs` has no flat form.
-5. **Render / audio parity:** logic is hashed every tick; pixels are not. Render-side debts (`render-coupled` /
+5. **Sound** (`rhost.py portse`, new 2026-12-09; `findings/port-gaps-2026-12-09.md` §2): the SE / voice call stream
+   is identical in dungeons, title, pause, guild; the dialogue advance SE fixed (house-idle identical). Open: the shop
+   (haggle SEs 0x143 / 0x144 / 0x146, Recette's and the customers' voice lines; in progress), then `portse` over the
+   whole corpus (a batch mode + a gate kind).
+6. **Render parity:** logic is hashed every tick; pixels are not. Live render gaps from the legacy-tag audit: the pause
+   Status page, the tier 2 / 3 counter camera, the arrival banner / news ticker, the encyclopedia grid, the day-8
+   visitor's sprites. Render-side debts (`render-coupled` /
    `stub` kinds: the sun sprite FUN_00405b1a, Tear's news / orders pages FUN_0040a765, the day-end shop backdrop
    FUN_0048e49c, the floor's render assets FUN_00473c15, the movie BGM loop FUN_0040cea6). The v3 viewer
    (`docs/plans/trace-studio-v3.md`) replays retail's D3D8 stream bit-exact; the port's side and the frame join are
    not wired, so render checks are portshots + human eyes.
-6. x87: 284 port functions compile differently under c11 / gnu11 (`findings/x87-float-semantics.md`); the corpus is
+7. x87: 284 port functions compile differently under c11 / gnu11 (`findings/x87-float-semantics.md`); the corpus is
    identical on the paths it runs, so convert only where a divergence points.
 
 ### Open — tools / infrastructure

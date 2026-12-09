@@ -124,7 +124,7 @@
    "engine_fn": "FUN_00469b3a",
    "desc": "the item info panel's texts also run",
    "file": "src/customer_service.c",
-   "line": 2458,
+   "line": 2461,
    "kind_known": true
   },
   {
@@ -292,7 +292,7 @@
    "engine_fn": "FUN_0046c9a2",
    "desc": "box_pos_mode/off (DAT_005c7984/80) are",
    "file": "src/scene1_dialogue_run.c",
-   "line": 132,
+   "line": 133,
    "kind_known": true
   },
   {

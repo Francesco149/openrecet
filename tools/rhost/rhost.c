@@ -354,10 +354,24 @@ static LONG CALLBACK ww_veh(EXCEPTION_POINTERS *e)
             so += snprintf(st + so, sizeof st - so, " %08x", *(uint32_t *)(uintptr_t)(bp + 4));
             bp = *(uint32_t *)(uintptr_t)bp;
         }
-        if (g_ww_exec[i])
-            fprintf(g_ww_log, "wx f%u %08x eax=%08x ecx=%08x edx=%08x esi=%08x edi=%08x%s%s\n", g_frame, g_ww_va[i],
-                    (uint32_t)c->Eax, (uint32_t)c->Ecx, (uint32_t)c->Edx, (uint32_t)c->Esi, (uint32_t)c->Edi,
-                    so ? " <" : "", st);
+        if (g_ww_exec[i]) {
+            /* at a function entry [esp] = return address, [esp+4] / [esp+8] = the first stack args; s1 = arg 1
+             * read as text when it points at printable bytes (a path / name argument) */
+            uint32_t a1 = 0, a2 = 0; char s1[80] = "";
+            if (ww_stack_ok(c->Esp) && ww_stack_ok(c->Esp + 8)) {
+                a1 = *(uint32_t *)(uintptr_t)(c->Esp + 4);
+                a2 = *(uint32_t *)(uintptr_t)(c->Esp + 8);
+                if (ww_stack_ok(a1 & ~3u) && ww_stack_ok((a1 + 64) & ~3u)) {
+                    const unsigned char *q = (const unsigned char *)(uintptr_t)a1;
+                    int n = 0;
+                    while (n < 63 && q[n] >= 0x20 && q[n] < 0x7f && q[n] != '"') n++;
+                    if (n >= 3 && q[n] == 0) snprintf(s1, sizeof s1, " s1=\"%.*s\"", n, (const char *)q);
+                }
+            }
+            fprintf(g_ww_log, "wx f%u %08x eax=%08x ecx=%08x edx=%08x esi=%08x edi=%08x a1=%08x a2=%08x%s%s%s\n", g_frame,
+                    g_ww_va[i], (uint32_t)c->Eax, (uint32_t)c->Ecx, (uint32_t)c->Edx, (uint32_t)c->Esi, (uint32_t)c->Edi,
+                    a1, a2, s1, so ? " <" : "", st);
+        }
         else
             fprintf(g_ww_log, "ww f%u %08x=%08x eip=%08x%s%s\n", g_frame, g_ww_va[i],
                     *(volatile uint32_t *)(uintptr_t)g_ww_va[i], (uint32_t)c->Eip, so ? " <" : "", st);

@@ -1,10 +1,10 @@
 {
  "_generated_by": "tools/rhost/where.py summary (from the coverage index; rebuild recipe in its docstring)",
- "batch": "20261124-111453-corpus",
- "scenarios": 215,
+ "batch": "20261209-022432-corpus",
+ "scenarios": 223,
  "blocks_total": 30183,
- "blocks_hit": 25543,
- "pct_blocks_hit": 84.6,
+ "blocks_hit": 25664,
+ "pct_blocks_hit": 85.0,
  "functions": {
   "hit_ported": 772,
   "hit_ported_bytes": 595231,

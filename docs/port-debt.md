@@ -67,7 +67,7 @@ the answer to *"what's still faked in code that looks done?"*
 | FUN_0040cea6 | src/movie.c:102 | the BGM stream's loop (FUN_0040cf88, |
 | FUN_00435dcd | src/stage_post_load.c:222 | modes outside 0..5 read the caps past |
 | FUN_00468ddc | src/customer_service.c:1264 | an index < -1 or >= 32 with its mod-32 bit |
-| FUN_0046c9a2 | src/scene1_dialogue_run.c:132 | box_pos_mode/off (DAT_005c7984/80) are |
+| FUN_0046c9a2 | src/scene1_dialogue_run.c:133 | box_pos_mode/off (DAT_005c7984/80) are |
 | FUN_00473c15 | src/scene1_preload.c:329 | the floor's render assets (see |
 | FUN_00473c15 | src/scene1_preload.c:375 | the floor's render assets — the enemy |
 | FUN_00473c15 | src/scene_adv_guild.c:381 | the dungeon loader arm (FUN_00474a9a's |
@@ -113,7 +113,7 @@ _none_
 | FUN_00452809 | src/scene_adv_guild.c:258 | the blackout (DAT_0438bf74, a draw quad) |
 | FUN_00452809 | src/scene_guild.c:586 | the blackout quad, as at the tutorial sites). |
 | FUN_00457714 | src/scene1_walker_pass_init.c:522 | the movers (DAT_0438c150, |
-| FUN_00469b3a | src/customer_service.c:2458 | the item info panel's texts also run |
+| FUN_00469b3a | src/customer_service.c:2461 | the item info panel's texts also run |
 | FUN_00474d92 | src/dungeon_flow.c:2727 | the |
 | FUN_00474d92 | src/dungeon_results.c:152 | the dungeon's D3D teardown |
 | FUN_00474d92 | src/scene1_player_ctrl.c:841 | the engine frees the shop |

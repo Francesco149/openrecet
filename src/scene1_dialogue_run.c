@@ -11,6 +11,7 @@
 #include "scene1_dialogue_run.h"
 #include "x87.h"
 #include "save_work.h"
+#include "audio.h"                  /* audio_play_se_by_id (FUN_00499519) */
 
 #include <math.h>
 
@@ -186,7 +187,10 @@ static int op_msg_waitkey(const struct ive_runtime *rt, uint16_t held, uint16_t 
 {
     if (rt->dwell < IVE_DWELL_GATE) return IVE_R_STOP;
     if (held & IVE_BTN_FF)          return IVE_R_YIELD;      /* held 0x20/0x40 */
-    if (edge & IVE_BTN_ADVANCE)     return IVE_R_YIELD;      /* fresh A-press; SE 0x144 deferred */
+    if (edge & IVE_BTN_ADVANCE) {                            /* fresh A-press */
+        audio_play_se_by_id(0x144);                          /* FUN_00499519(324) */
+        return IVE_R_YIELD;
+    }
     return IVE_R_STOP;
 }
 
