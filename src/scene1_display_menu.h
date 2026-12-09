@@ -13,17 +13,13 @@
  * Engine functions ported here (all.c / vendor/unpacked asm):
  *   - FUN_00468338 (0x468338) — the inventory-window OPEN/build.  A2 ports the
  *     LIST-INIT only (the index-0 "select none" entry + single tab the removal
- *     path uses).  PORT-DEBT(A3, FUN_00468338-population): the full inventory
- *     scan + item-DB category filter + FUN_0045526a sort that fills the rest of
- *     the list is deferred to the render chip — it only changes what the menu
- *     DISPLAYS / which item the cursor lands on while NAVIGATING, neither of
- *     which the "select none" removal touches (cursor sits on entry 0 = -1).
+ *     path uses) plus the full inventory scan + item-DB category filter +
+ *     FUN_0045526a sort that fills the rest of the list (A3).
  *   - FUN_00469414 (0x469414) — the per-frame menu UPDATE.  Returns 0 (idle /
  *     sliding), 1 (confirm), 2 (cancel), 3 (pick-up arm).  A2 ports the slide
  *     gate + the 6-frame confirm countdown (DAT_0734b994) + Z-confirm + cancel;
- *     PORT-DEBT(A3): the in-list cursor/quantity navigation (DAT_073dddd6 nav
- *     masks) + the b9a8==6 auto-sort + the FUN_00468246 highlight recount, none
- *     reachable without nav input during the removal drive.
+ *     A3 adds the in-list cursor/quantity navigation (DAT_073dddd6 nav masks)
+ *     + the b9a8==6 auto-sort + the FUN_00468246 highlight recount.
  *   - FUN_00469a9f (0x469a9f) — the selected list item (-1 = "select none").
  *   - FUN_00468d22 (0x468d22) — return an item to the first empty inventory slot
  *     (+ bump the live count).  Used to give the removed sword back to the bag.

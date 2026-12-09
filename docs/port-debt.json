@@ -2,20 +2,20 @@
  "_generated_by": "tools/gen_port_debt.py",
  "_note": "DERIVED FILE \u2014 do not edit by hand; run the generator. Tracks MVP/synthetic shortcuts INSIDE ported code (PORT-DEBT tags), the gap the port-ledger can't see. Pure function of src/, so idempotent (safe for pre-commit --check).",
  "counts": {
-  "total": 36,
+  "total": 43,
   "by_kind": {
-   "stub": 11,
+   "stub": 14,
    "synthetic-data": 0,
    "simplified": 7,
    "hardcode": 1,
    "scaffold": 0,
    "force-flag": 0,
-   "render-coupled": 12,
+   "render-coupled": 15,
    "oob": 3,
-   "structure": 2
+   "structure": 3
   },
   "unknown_kinds": {},
-  "retiring_engine_fns": 27,
+  "retiring_engine_fns": 34,
   "by_engine_fn": {
    "FUN_00452809": 3,
    "FUN_00473c15": 3,
@@ -32,16 +32,23 @@
    "FUN_00432e50": 1,
    "FUN_00435dcd": 1,
    "FUN_00457714": 1,
+   "FUN_00462403": 1,
    "FUN_00465db4": 1,
    "FUN_00468ddc": 1,
    "FUN_00469b3a": 1,
+   "FUN_0046a336": 1,
    "FUN_0046c9a2": 1,
+   "FUN_00470a46": 1,
    "FUN_00473c03": 1,
+   "FUN_00480b65": 1,
    "FUN_00485f8c": 1,
+   "FUN_0048a833": 1,
    "FUN_0048e49c": 1,
    "FUN_0048f87c": 1,
    "FUN_00490e56": 1,
+   "FUN_0049404b": 1,
    "FUN_0049a59e": 1,
+   "FUN_0049b4f4": 1,
    "FUN_004cdd9f": 1,
    "scene1-rng-stream-parity.md": 1
   }
@@ -108,7 +115,7 @@
    "engine_fn": "FUN_00452809",
    "desc": "the blackout quad, as at the tutorial sites).",
    "file": "src/scene_guild.c",
-   "line": 586,
+   "line": 587,
    "kind_known": true
   },
   {
@@ -124,7 +131,15 @@
    "engine_fn": "FUN_00469b3a",
    "desc": "the item info panel's texts also run",
    "file": "src/customer_service.c",
-   "line": 2461,
+   "line": 2462,
+   "kind_known": true
+  },
+  {
+   "kind": "render-coupled",
+   "engine_fn": "FUN_00470a46",
+   "desc": "the visitor's two sprites (chars",
+   "file": "src/story_visitor.c",
+   "line": 6,
    "kind_known": true
   },
   {
@@ -153,6 +168,14 @@
   },
   {
    "kind": "render-coupled",
+   "engine_fn": "FUN_00480b65",
+   "desc": "the Status (type 0) page render \u2014",
+   "file": "src/scene_pause.c",
+   "line": 2050,
+   "kind_known": true
+  },
+  {
+   "kind": "render-coupled",
    "engine_fn": "FUN_00485f8c",
    "desc": "the carried table's items (drawn",
    "file": "src/scene1_player_ctrl.c",
@@ -172,7 +195,15 @@
    "engine_fn": "FUN_0048f87c",
    "desc": "the results screen's assets",
    "file": "src/scene_pause.c",
-   "line": 1621,
+   "line": 1622,
+   "kind_known": true
+  },
+  {
+   "kind": "render-coupled",
+   "engine_fn": "FUN_0049404b",
+   "desc": "the cursor-row",
+   "file": "src/scene_guild.c",
+   "line": 1486,
    "kind_known": true
   },
   {
@@ -248,6 +279,14 @@
    "kind_known": true
   },
   {
+   "kind": "structure",
+   "engine_fn": "FUN_0048a833",
+   "desc": "two models of one engine fn \u2014 the",
+   "file": "src/dungeon_party.h",
+   "line": 16,
+   "kind_known": true
+  },
+  {
    "kind": "stub",
    "engine_fn": "FUN_00405b1a",
    "desc": "unported, with the sun sprite FUN_00405d70",
@@ -281,10 +320,26 @@
   },
   {
    "kind": "stub",
+   "engine_fn": "FUN_00462403",
+   "desc": "tiers 2 / 3 also ease the camera angle",
+   "file": "src/scene1_camera.c",
+   "line": 487,
+   "kind_known": true
+  },
+  {
+   "kind": "stub",
    "engine_fn": "FUN_00468ddc",
    "desc": "an index < -1 or >= 32 with its mod-32 bit",
    "file": "src/customer_service.c",
    "line": 1264,
+   "kind_known": true
+  },
+  {
+   "kind": "stub",
+   "engine_fn": "FUN_0046a336",
+   "desc": "the adventurer icon grid (mode != 4, one",
+   "file": "src/encyclopedia.c",
+   "line": 658,
    "kind_known": true
   },
   {
@@ -333,6 +388,14 @@
    "desc": "the rest of the arm (the",
    "file": "src/scene.c",
    "line": 157,
+   "kind_known": true
+  },
+  {
+   "kind": "stub",
+   "engine_fn": "FUN_0049b4f4",
+   "desc": "codes 4 / 6 (New Game+ / Survival) run",
+   "file": "src/title_continue_picker.c",
+   "line": 52,
    "kind_known": true
   }
  ]

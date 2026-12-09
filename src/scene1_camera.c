@@ -484,8 +484,11 @@ void scene1_camera_cs_counter_cam(int shop_tier)
     /* lookat target by shop tier (engine local_8 = lookat X, local_c = lookat Z). */
     float look_x_t = -3.0f, look_z_t = 0.0f;          /* tier 0 / default */
     if (shop_tier == 1)      { look_x_t = 0.0f; look_z_t =  0.0f; }
-    else if (shop_tier == 2) { look_x_t = 5.5f; look_z_t = -1.0f; } /* +b778 ramp→25: PORT-DEBT(cs-cam-tier) */
-    else if (shop_tier == 3) { look_x_t = 5.5f; look_z_t =  5.5f; } /* +b778 ramp→29: PORT-DEBT(cs-cam-tier) */
+    /* PORT-DEBT(stub, FUN_00462403): tiers 2 / 3 also ease the camera angle
+     * DAT_0438b778 toward 25 / 29 (- DAT_005c4fd8) by ±1.5 per frame
+     * (all_ida.c ~65445); not ported. */
+    else if (shop_tier == 2) { look_x_t = 5.5f; look_z_t = -1.0f; }
+    else if (shop_tier == 3) { look_x_t = 5.5f; look_z_t =  5.5f; }
 
     /* smooth lookat x/z toward the target at 0.1/frame (engine 0.1 lerp on
      * _DAT_0438cc50/58).  lookat y (_DAT_0438cc54) is left frozen at its last

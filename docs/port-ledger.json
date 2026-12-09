@@ -22,7 +22,7 @@
   "runtime_proven": 0,
   "pct_runtime_proven": 0.0,
   "orphan_refs_not_in_function_table": 14,
-  "port_debt": 36,
+  "port_debt": 43,
   "verified": 81,
   "stubbed": 10,
   "ported": 761,
@@ -8391,6 +8391,7 @@
    },
    "quality_flags": [],
    "src": [
+    "src/scene1_fx_overlays.c",
     "src/scene1_intro_dialogue.c",
     "src/scene1_tutorial_dispatch.c",
     "src/scene1_tutorial_dispatch.h",
@@ -12141,7 +12142,8 @@
    },
    "quality_flags": [],
    "src": [
-    "src/customer_service.c"
+    "src/customer_service.c",
+    "src/encyclopedia.c"
    ],
    "status": "ported"
   },
@@ -16851,7 +16853,8 @@
    },
    "quality_flags": [],
    "src": [
-    "src/chara_skills.h"
+    "src/chara_skills.h",
+    "src/scene_pause.c"
    ],
    "status": "ported"
   },
@@ -21061,6 +21064,7 @@
     "src/actor_ai.c",
     "src/audio.c",
     "src/audio.h",
+    "src/customer_dialogue.h",
     "src/customer_service.c",
     "src/dungeon_flow.c",
     "src/scene1_combat_sm.h",

@@ -13,9 +13,9 @@
  *   FUN_00483e7b  party_aura_tick           the stage's ambient particles
  *   FUN_00482a51  party_anim_set            an 11-dword record's anim
  *
- * The house's other FUN_0048a833 call sites (FUN_0048670f outside
- * FUN_0048b850, the customer-service master tick) still run the legacy
- * scene1_companion_ctrl.c — PORT-DEBT(structure, FUN_0048a833).
+ * PORT-DEBT(structure, FUN_0048a833): two models of one engine fn — the
+ * house's other call sites (FUN_0048670f outside FUN_0048b850, the
+ * customer-service master tick) still run the legacy scene1_companion_ctrl.c.
  */
 #ifndef OPENRECET_DUNGEON_PARTY_H
 #define OPENRECET_DUNGEON_PARTY_H

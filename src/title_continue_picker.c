@@ -48,9 +48,12 @@ void title_continue_picker_open(int entry_menu_code, int last_used_slot)
     }
 
     /* Codes 4 (new-into-slot) and 6 (survival) reset to the top and
-     * queue the "choose a file" prompt. PORT-DEBT(subset): their
-     * confirm-time fresh-init + FUN_0049b4f4 survival seed are not
-     * ported — we only model the cursor reset + prompt + mode flag. */
+     * queue the "choose a file" prompt.
+     * PORT-DEBT(stub, FUN_0049b4f4): codes 4 / 6 (New Game+ / Survival) run
+     * the list filter — DAT_09643380[] = the present slots whose mode dword is
+     * 3, count DAT_005d1bbc — and the cursor / page reset; the port keeps the
+     * 100-slot identity list (the confirm-time init and launch ARE ported,
+     * scene.c). Diverges when the first finished slot is not slot 0. */
     if (entry_menu_code == SCENE_TITLE_MENU_NEW_HAS_SAVE ||
         entry_menu_code == SCENE_TITLE_MENU_SURVIVAL) {
         p->overwrite_mode = 1;

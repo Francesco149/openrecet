@@ -206,8 +206,8 @@ void scene1_day_card_render(struct IDirect3DDevice8 *dev)
      * backdrop + centred "Day N" text (alpha b924*8), then a WHITE exit-fade — the
      * black→white→reveal day-1→day-2 transition.
      *
-     * The port does NOT arm the bf74 blackout for the iv2 chain (PORT-DEBT(blackout-
-     * tut-dispatch)); it doesn't need to — retail's bf74 (FUN_00453d9c) merely draws a
+     * The port does NOT arm the bf74 blackout for the iv2 chain (see the PORT-DEBT
+     * in scene1_tutorial_dispatch.h, FUN_00452809); it doesn't need to — retail's bf74 (FUN_00453d9c) merely draws a
      * redundant opaque black UNDER this card during the async load, and THIS card's own
      * backdrop is what turns the DAY2-transition screen black.  Called from the HOUSE
      * free-roam render tail AFTER the top-HUD aggregator, so the card covers the HUD

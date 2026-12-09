@@ -185,7 +185,7 @@ static int sw_dat_0438b1a0(void) { return 0; }
  */
 
 /* ── in-shop browsing-customer chibi render (engine FUN_004705a3 bright /
- *    FUN_00470385 shadow) — retires PORT-DEBT(cs-walker-render) ──────────────
+ *    FUN_00470385 shadow) ───────────────────────────────────────────────────
  *
  * The cc08==4 / first-customer flow spawns autonomous chibi customers that
  * wander the shop floor (scene1_shop_walker_helpers.c: spawn/tick/anim, all

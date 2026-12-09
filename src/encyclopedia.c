@@ -655,10 +655,11 @@ void item_detail_card_render(struct IDirect3DDevice8 *d, int item, int mode)
     }
     render_quad_flush(d);
 
-    /* combine/recipe icon grid (mode != 4 && adventurer count > 0) —
-     * PORT-DEBT(encyclopedia-detail-combine): gated on the recruited-adventurer
-     * model (DAT_0741bed8/DAT_07477e74, the same g_pause_in_status_count stubbed
-     * to 0); a no-op for the early-game / no-party saves. */
+    /* PORT-DEBT(stub, FUN_0046a336): the adventurer icon grid (mode != 4, one
+     * 64x64 face per recruited adventurer the highlighted item suits via
+     * FUN_00468d6b, + its 4x5 equip mini-icons) is not drawn; it is gated on the
+     * recruited-adventurer list (DAT_0741bed8 / DAT_07477e74, the same
+     * g_pause_in_status_count stubbed to 0) — a no-op for no-party saves. */
 
     /* the 6 stat-card lines. */
     static const char *const labels[6] = {

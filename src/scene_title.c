@@ -420,7 +420,7 @@ static void scene_title_survival_selector_tick(scene_title_anim_t *anim,
             /* Hand off to the picker. title_continue_picker_open already
              * models code 6 (cursor→0 + "choose a file" prompt). The
              * FUN_0049b4f4 survival bank-FILTER and the survival game
-             * LAUNCH stay PORT-DEBT(survival-picker).  survival_state is
+             * LAUNCH: see the PORT-DEBT in title_continue_picker.c.  survival_state is
              * deliberately left at 8: the render's `basex = 320 -
              * cursor_anim·64` slides the panel off-screen as the picker
              * slides in (the engine never clears it — cancelling the
@@ -1124,7 +1124,7 @@ static void scene_title_settings_render_panel(IDirect3DDevice8 *dev,
  * of save-picker-shared-globals (two copies drift).  The title's old copy had
  * (a) skipped the off-screen wing rows retail draws (an extra `slot < 0` guard
  * FUN_0049b556 lacks) and (b) never drawn the bottom-right game-mode tag;
- * adopting save_picker_render closes both (PORT-DEBT(modetag) + the wings) plus
+ * adopting save_picker_render closes both (the mode tag + the wings) plus
  * the >999h TIME clamp, from the objdump-faithful render.
  *
  * State copy: the picker globals FUN_0049b556 reads (perm/count/restricted/wing-
@@ -1154,7 +1154,8 @@ static void scene_title_continue_render_panel(IDirect3DDevice8 *dev,
     g_save_picker_hpage_anim = open;              /* DAT_09643520 wing gate (= cursor_anim) */
     /* g_save_picker_avail[] (per-slot availability) is only read in the
      * restricted/overwrite path; the title load path doesn't populate it
-     * (PORT-DEBT, inert for a normal Continue where overwrite_mode == 0). */
+     * (see the PORT-DEBT in title_continue_picker.c; inert for a normal Continue
+     * where overwrite_mode == 0). */
 
     /* param_6 — the A-confirm load-flash counter.  Engine FUN_0049a59e L101990
      * passes DAT_0964351c, the SAME global the title fade rides: 0 while

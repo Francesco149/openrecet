@@ -208,8 +208,8 @@ void day_end_tick(uint16_t pressed, uint16_t held)
             w[W_SHOPTIME] = 0;
             day_close_clear();                           /* DAT_0438b4e0 = 0 */
             scene1_top_hud_set_clock_phase(0.0f);        /* DAT_0438b7d4 = 0 */
-            /* DAT_0438b4dc = w[W_TIER] — the stage index; PORT-DEBT(hardcode,
-             * FUN_00436f97): no port mirror (scene1_preload_floor_layout). */
+            /* DAT_0438b4dc = w[W_TIER] — the stage index: set at the house load
+             * (scene1_preload.c); FUN_00436f97 = scene1_postload.c. */
             day_timers_tick(w);                          /* FUN_0045e67e */
             g_day_end_ending = 0;                        /* DAT_0438b79c */
             if (s_pay != 0 && s_pay_short == 0)

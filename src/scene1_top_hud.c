@@ -77,7 +77,7 @@ void scene1_top_hud_shake_tick(void)
  * eased value reaches level_end (0xb0ff) the merchant LEVELS UP: level (0xb100)
  * ++, level_start (0xb0fe) = level_end, level_end += (level+2)·0x32, the
  * level-up banner timer DAT_0438b920 arms (wraps at 100 — its FUN_00407ab4
- * pop render is still unported, PORT-DEBT(merchant-levelup-pop)), SE
+ * pop render = dungeon_hud_levelup_pop, dungeon_hud.c), SE
  * 00re_sys03a plays; at the level cap (0x62) exp clamps to level_end.
  * Zero LCG draws (rng-neutral).  Engine block order inside FUN_00406584:
  * ease(4799) → shake(4812) → level-up(4831) → money roll(4849); the shake

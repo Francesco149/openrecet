@@ -1350,7 +1350,8 @@ int pause_encyclopedia_navigable(int scene_mode)
  *     start the fade-IN (FUN_0045281c).
  *
  * The per-scene teardown FUN_00474d92 (saved_mode==1 house) frees the
- * house/shop D3D resources — PORT-DEBT(exit-house-teardown), a faithful no-op
+ * house/shop D3D resources — see the PORT-DEBT at scene1_player_ctrl.c
+ * (FUN_00474d92) — a faithful no-op
  * here (the port's resource model differs; the title reloads its own assets).
  * The 6/0xb/8 saved-mode teardowns are other scenes (PORT-DEBT).
  *
@@ -1388,7 +1389,7 @@ static void pause_exit_confirm_update(void)
             && g_pause_sel >= 0 && g_pause_sel < SCENE_PAUSE_MAX_ENTRIES
             && g_pause_entries[g_pause_sel] == 4) {
             sim_set_mode_9a0(0);                         /* FUN_00453373 (DAT_06a499a0=0) */
-            /* FUN_00474d92 house teardown = PORT-DEBT(exit-house-teardown). */
+            /* FUN_00474d92 house teardown: see the PORT-DEBT at scene1_player_ctrl.c. */
             d3d_pool_release_type(0xc);                  /* FUN_00473c03 — free pause assets */
             g_scene_state = 0;                           /* DAT_0438b1c0 = 0 → TITLE */
             worker_load_spawn();                         /* FUN_00452cde — title load */
@@ -1648,8 +1649,8 @@ void scene_pause_init(struct IDirect3DDevice8 *dev)
  * fade system before this function (M3, done).
  * M4 (this): the sub_anim>0 submenu dispatch (L83931-83952) — Save (type 3)
  *            → FUN_004812e4 → the save-slot card list. The other submenu
- *            renders (Status/Items/Options/Encyclopedia/dungeon) stay
- *            PORT-DEBT(pause-submenu-*).
+ *            renders are dispatched below (Status: see the PORT-DEBT at the
+ *            sub_anim dispatch).
  *
  * Geometry/diffuse recovered from objdump 0x4820ba-0x482400 (the decompile
  * dropped the register-built diffuse args + some FP consts; all verified
@@ -2045,7 +2046,9 @@ void pause_menu_render(struct IDirect3DDevice8 *dev)
     /* ── sub_anim>0 submenu dispatch (engine L83931-83952): the open submenu
      * renders over the (fading) option list. Save (type 3), Encyclopedia
      * (type 6), Options (type 2), Items (type 1) and Equip (type 5) are
-     * ported; the Status (0) render stays PORT-DEBT(pause-submenu-status). ── */
+     * ported.
+     * PORT-DEBT(render-coupled, FUN_00480b65): the Status (type 0) page render —
+     * its nav is ported, nothing is drawn for it (retail L92935 default arm). ── */
     if (g_pause_sub_anim > 0) {
         const int t = g_pause_entries[g_pause_sel];
         if (t == 3) {

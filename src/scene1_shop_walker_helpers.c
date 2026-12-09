@@ -1047,8 +1047,9 @@ unsigned scene1_customer_npc_pump(int sell_inactive, int shop_tier)
 
     s_cs_frame++;                                       /* DAT_073a8ba8++ */
 
-    /* engine: FUN_005038ff + FUN_00451874 here build a "KYAKU:%d" debug HUD
-     * string — RNG-neutral text formatting, render-only (PORT-DEBT(cs-hud)). */
+    /* engine: FUN_005038ff + FUN_00451874 here build a "KYAKU:%d" string for
+     * the debug console grid — RNG-neutral, nothing visible in retail; not
+     * ported on purpose. */
 
     /* spawn cadence: a LIVE walk-in (f404==0) adds one NPC every 30th frame
      * while spawned<cap.  The f404==1 scripted tutorial is gated OUT. */

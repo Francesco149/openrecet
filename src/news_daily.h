@@ -2,7 +2,7 @@
  * news_daily.h — the daily-news subsystem: generator FUN_00436623,
  * eligible-row picker FUN_004363c6, list reset FUN_00436180, attr-mask
  * display name FUN_0049e6b3, and the market price-trend classifier
- * FUN_004361b2 (previously PORT-DEBT(cs-price-trend), stubbed to 0).
+ * FUN_004361b2 (ported; formerly stubbed to 0).
  *
  * RE: docs/findings/news-daily-RE.md (objdump-verified 2026-07-10).
  *

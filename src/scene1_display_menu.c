@@ -166,8 +166,8 @@ static int scan_guild_buy_stock(int *keys, int *items)
  * limit for type-4 / gi==5 / under-level stock.  The render only prints "N Left"
  * when the cap is in (0,100) — the common 100 shows just the name.
  * The trend<-1 ⇒ cap 0 branch (a crashed daily price ⇒ "Not For Sale") is live
- * via cs_news_price_trend (all.c:64470-64473; retires this site's
- * PORT-DEBT(price-trend)); trend is 0 while the news list is empty, so the
+ * via cs_news_price_trend (all.c:64470-64473); trend is 0 while the news
+ * list is empty, so the
  * branch is dormant on every pre-day-9 trace. */
 static int guild_buy_qty_cap(const uint32_t *bank, int rec)
 {
@@ -664,7 +664,7 @@ void display_menu_cursor_snap_to_row(void)
 /* ── FUN_00469414 — per-frame update ──────────────────────────────────────
  * Faithful port of the cc04 display-stand menu update.  Returns 0 = idle,
  * 1 = CONFIRM (after the 6-frame countdown), 2 = CANCEL, 3 = pick-up arm,
- * 4 = mode-6 auto-sort (counter menu — PORT-DEBT, never reached for mode 0). */
+ * 4 = mode-6 auto-sort (the bag sort below; never reached for mode 0). */
 /* the bag sort of FUN_00469414 (mode 6, Z on "Nothing"): a pass per slot that
  * swaps a later item in when the slot's item is flagged 0x10 (unappraised) and
  * the later one is not, or both are plain and the slot's key (FUN_00468338's:
@@ -1412,8 +1412,8 @@ void display_menu_render(struct IDirect3DDevice8 *dev_in, float slide_x)
             }
         }
         /* Row-name diffuse = the live price-trend tint (FUN_0046add8's
-         * 5-level table, all.c:66410-66430, via cs_news_price_trend —
-         * retires this site's PORT-DEBT(price-trend)): ≥2 ff0000 / 1 ff4d4d
+         * 5-level table, all.c:66410-66430, via cs_news_price_trend):
+         * ≥2 ff0000 / 1 ff4d4d
          * / 0 the row grey (ADDSIGNED passthrough ⇒ white glyph; the cursor
          * row flashes with the icon during the confirm countdown) / -1 4d4dff
          * / ≤-2 0000ff.  Neutral while the news list is empty (all
@@ -1448,7 +1448,7 @@ void display_menu_render(struct IDirect3DDevice8 *dev_in, float slide_x)
             if (s_mode == 7 && cnt == 0) {
                 /* Live FUN_004361b2 (cs_news_price_trend): a crashed price
                  * (trend ≤ -2) reads "Not For Sale", a genuine stock-out
-                 * "Out Of Stock".  Retires this site's PORT-DEBT(price-trend). */
+                 * "Out Of Stock". */
                 const int trend = (int)cs_news_price_trend(item);
                 if (trend <= -2)
                     font_draw_text(dev, text_x + 32.0f, ty - 4.0f,
@@ -1552,14 +1552,9 @@ void display_menu_render(struct IDirect3DDevice8 *dev_in, float slide_x)
      * hides it (C4b-4b — reuses the title/options/skip-prompt cursor). */
     title_save_dialog_cursor_render(dev);
 
-    /* PORT-DEBT(C4b-4c): per-row type-coloured row text (FUN_004361b2) + the
-     * selected-row brightness pulse, and the price-status line, all depend on
-     * the daily-market price-trend (region pricing tables) — not yet ported.
-     * (The cap-0 "Out Of Stock"/"Not For Sale" + "Adventurer's Possession" row
-     * status texts ARE ported above; the OOS-vs-NFS split uses the neutral trend.)
-     * PORT-DEBT(C3b): the "Exchange with what?" world-projected prompt bubble
-     * over the stand is a separate render off a localized message-table string
-     * (not an .exe literal). */
+    /* The price-trend row tint + "Not For Sale" split (FUN_004361b2) and the
+     * "Exchange with what?" prompt bubble are ported above (row render /
+     * the prompt-bubble block). */
     (void)y;
 }
 

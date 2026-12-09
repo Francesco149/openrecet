@@ -320,9 +320,9 @@ void scene1_conversation_pose_tick(void)
  * is parity-neutral: the anim step consumes no RNG, and the RNG order that
  * matters (bg-NPC rolls BEFORE the wing's 6 draws) is preserved.
  *
- * Unported tail pieces (all inert in the HOUSE event windows, no RNG when
- * inert):  FUN_00483e7b (status-aura emitter — fires only with a status up),
- * FUN_0044f078 (scene-4/99 cutscene helper).  PORT-DEBT(focused, FUN_0048407f).
+ * The other tail pieces are ported elsewhere: FUN_00483e7b (status-aura
+ * emitter = party_aura_tick, called in scene1_sim.c) and FUN_0044f078
+ * (scene-4/99 helper = d4_floor99_ambience, dungeon_party.c).
  *
  * Guarded on a live player actor — the engine's own driver is gated on the
  * scene's actor context (*DAT_068dd2f0 < 1), and the transition arm also runs

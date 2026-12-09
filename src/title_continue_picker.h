@@ -19,7 +19,8 @@
  * RIGHT(+3)/LEFT(-3) step columns; A(0x10)/B(0x20) on PRESSED confirm/
  * cancel.
  *
- * PORT-DEBT(subset): only the pure LOAD path (menu code 1,
+ * Subset (see the PORT-DEBT in title_continue_picker.c, FUN_0049b4f4):
+ * only the pure LOAD path (menu code 1,
  * CONTINUE_ANY) is modelled. The "new game into a chosen slot"
  * (code 4) + Survival (code 6) overwrite modes set `overwrite_mode`
  * but their confirm-time fresh-init + FUN_0049b4f4 survival seed are

@@ -374,7 +374,7 @@ derived from `src/` markers (`FUN_` / `PORT-OF` / `CALL_TRACE_ENTER`) and a
 | 0x451ea7 | FUN_00451ea7 | 1343 | ✓ |  | audio_mci.h |
 | 0x452569 | FUN_00452569 | 312 | ✓ |  | prewindow.c, prewindow.h |
 | 0x4526ab | FUN_004526ab | 74 | ✓ |  | fade.c, fade.h, sim.c |
-| 0x452809 | FUN_00452809 | 11 | ✓ |  | scene1_intro_dialogue.c, scene1_tutorial_dispatch.c, scene1_tutorial_dispatch.h (+2) |
+| 0x452809 | FUN_00452809 | 11 | ✓ |  | scene1_fx_overlays.c, scene1_intro_dialogue.c, scene1_tutorial_dispatch.c (+3) |
 | 0x4528e2 | FUN_004528e2 | 47 | ✓ |  | fade.h, scene1_sim.c |
 | 0x452911 | FUN_00452911 | 6 | ✓ |  | esc_dispatch.c, esc_dispatch.h, music.c (+2) |
 | 0x452d07 | FUN_00452d07 | 55 | ✓ |  | main.c, nowloading.c, scene1_intro_dialogue.c (+7) |
@@ -503,7 +503,7 @@ derived from `src/` markers (`FUN_` / `PORT-OF` / `CALL_TRACE_ENTER`) and a
 | 0x468d0c | FUN_00468d0c | 7 | ✓ |  | scene1_display_menu.c, scene1_display_menu.h, scene_pause.c |
 | 0x468d13 | FUN_00468d13 | 15 | ✓ |  | scene1_display_menu.c, scene1_display_menu.h, scene_pause.c |
 | 0x468d22 | FUN_00468d22 | 73 | ✓ |  | customer_service.c, dungeon_results.c, encyclopedia.c (+10) |
-| 0x468d6b | FUN_00468d6b | 113 | ✓ |  | customer_service.c |
+| 0x468d6b | FUN_00468d6b | 113 | ✓ |  | customer_service.c, encyclopedia.c |
 | 0x468ddc | FUN_00468ddc | 303 | ✓ |  | customer_service.c, customer_service.h, customer_service_render.c (+1) |
 | 0x468f6d | FUN_00468f6d | 99 | ✓ |  | dungeon_results.c, scene1_display_menu.c, scene1_display_menu.h (+1) |
 | 0x468fd0 | FUN_00468fd0 | 328 | ✓ |  | scene1_display_menu.c, scene1_display_menu.h, scene_guild.c (+1) |
@@ -641,7 +641,7 @@ derived from `src/` markers (`FUN_` / `PORT-OF` / `CALL_TRACE_ENTER`) and a
 | 0x4808e2 | FUN_004808e2 | 25 | ✓ |  | scene_gameover.c |
 | 0x4808fb | FUN_004808fb | 68 | ✓ |  | scene_gameover.c |
 | 0x4809c7 | FUN_004809c7 | 414 | ✓ |  | scene_pause.c |
-| 0x480b65 | FUN_00480b65 | 1919 | ✓ |  | chara_skills.h |
+| 0x480b65 | FUN_00480b65 | 1919 | ✓ |  | chara_skills.h, scene_pause.c |
 | 0x4812e4 | FUN_004812e4 | 552 | ✓ |  | main.c, save_picker.h, scene_pause.c (+2) |
 | 0x48150c | FUN_0048150c | 102 | ✓ |  | scene_pause.c, settings_panel.h |
 | 0x481573 | FUN_00481573 | 746 | ✓ |  | customer_service_render.c, scene_pause.c |
@@ -798,7 +798,7 @@ derived from `src/` markers (`FUN_` / `PORT-OF` / `CALL_TRACE_ENTER`) and a
 | 0x4986ee | FUN_004986ee | 1994 | ✓ |  | dungeon_party.c |
 | 0x498ef4 | FUN_00498ef4 | 736 | ✓ |  | audio.c, audio.h, main.c |
 | 0x499200 | FUN_00499200 | 219 | ✓ |  | audio.c, audio.h, music.c (+1) |
-| 0x49933c | FUN_0049933c | 439 | ✓ |  | actor_ai.c, audio.c, audio.h (+12) |
+| 0x49933c | FUN_0049933c | 439 | ✓ |  | actor_ai.c, audio.c, audio.h (+13) |
 | 0x4994f3 | FUN_004994f3 | 38 | ✓ |  | audio.c, audio.h |
 | 0x499519 | FUN_00499519 | 23 | ✓ |  | actor_ai.c, audio.c, audio.h (+26) |
 | 0x499538 | FUN_00499538 | 20 | ✓ |  | music.h |

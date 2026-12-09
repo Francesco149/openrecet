@@ -490,7 +490,7 @@ void scene1_ingame_default_arm_tick(void)
         /* the floor event's ticker: the player waits (FUN_0048b844 = the status
          * tick only); SE 701 at 30; A/B/C fast-forwards (b950 = 2, +7/tick).
          * The ticker's end (b92c = 0) is decided by the HUD render FUN_0040a765
-         * from the text width — PORT-DEBT(render-coupled, FUN_0040a765). */
+         * from the text width — see the PORT-DEBT at scene1_hud.c (FUN_0040a765). */
         if (g_ctrl_lock == -1 && g_news_ticker_timer > 0) {
             int32_t v = g_news_ticker_timer;
             if (g_dat_0438b950 == 2) v += 7;

@@ -638,7 +638,7 @@ int scene1_intro_dialogue_blackout_active(void)
      * The tutorial-dialogue path (D_TUT*) dispatches separately (start_single /
      * FUN_0044bd0d) and is excluded — those scenes (guild cutscenes etc.) get
      * the blackout wired when they're v3 draw-program verified.
-     * PORT-DEBT(blackout-tut-dispatch). */
+     * See the PORT-DEBT in scene1_tutorial_dispatch.h (FUN_00452809). */
     return (g_state == D_SCRIPT1) ? 1 : 0;
 }
 

@@ -16,9 +16,9 @@
  *     credit; the Expansion commit = FUN_004864fd (shop_display_relayout).
  *     Mode 3 (the switch's single-item Sell confirm through FUN_00434ed2) is
  *     dead in retail — nothing writes DAT_09642c00 = 3 — and not ported.
- *     PORT-DEBT(guild-fusion): the Fusion option
- *     (modes 5/6 + the recipe list, FUN_004916a7 / 00469155 / 00469118 /
- *     004132c1); the "Item limit reached" box (FUN_00434ceb, owned >= 15,000).
+ *     The Fusion option (modes 5/6 + the recipe list, FUN_004916a7 / 00469155
+ *     / 00469118 / 004132c1) is in guild_fusion.c; the "Item limit reached"
+ *     box (FUN_00434ceb, owned >= 15,000) is ported here.
  *   FUN_0049174e @ 0x49174e  — scene init (via FUN_00490e16 at the world-map
  *     exit): the menu reset, work 0xb382/0xb381 = 1, the option table.
  *   FUN_004918b0 @ 0x4918b0  — builds the option-type table _DAT_09640624
@@ -77,7 +77,8 @@
                                          * byte after first-visit (DAT_0450f3f4 + 1). */
 #define GUILD_TALKSEEN_OFF    0x2bc98   /* 6 talk-dialogue-seen bytes (the "New" badge) */
 /* Slot-0-pinned dword indices into the working bank (DAT_0450fb98 / DAT_04510578
- * fall inside slot 0's 0x2dfc8-byte bank — PORT-DEBT(loc-routing), slot 0 only). */
+ * fall inside slot 0's 0x2dfc8-byte bank — slot 0 only; see the PORT-DEBT at
+ * scene.c (active save-slot pinned to bank 0)). */
 #define GUILD_STORE_LEVEL_DWORD  0xb100   /* DAT_0450fb98 — store/merchant level */
 #define GUILD_TIER_DWORD         0xb378   /* DAT_04510578 — shop tier (work +0x2cde0) */
 #define GUILD_RESTRICTED_OFF     0x2bc49  /* DAT_0450f3e1 — early-game fixed-stock
@@ -1481,8 +1482,9 @@ static void scene_guild_menu_render(IDirect3DDevice8 *d)
                     scale = 0.8615385f;                    /* non-cursor row */
                     ry += 2.0f;
                 }
-                /* row text: grey-127 (the cursor-row confirm-slide pulse is
-                 * PORT-DEBT(talk-confirm-flash) — settled to 0x7f). */
+                /* row text: grey-127.
+                 * PORT-DEBT(render-coupled, FUN_0049404b): the cursor-row
+                 * confirm-slide pulse is not drawn (settled to 0x7f). */
                 const char *label = (topic >= 0 && topic < 7) ? k_talk_topics[topic] : "";
                 uint32_t col = ((uint32_t)alpha << 24) | 0x7f7f7fu;
                 font_draw_text(d, rx, ry + 12.0f, label, col, scale);

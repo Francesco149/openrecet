@@ -2,9 +2,9 @@
  * story_visitor.c — see story_visitor.h.  Line refs are retail VAs.
  *
  * No recording reaches the scene yet (debt-gameover-restart's day 8 never sets
- * +0x2bcd8): ported from the disasm, unverified.  PORT-DEBT(render-coupled,
- * FUN_00470a46): the visitor's two sprites (chars 47 / 48 at DAT_073a8b38 /
- * b44, shown while [0x24]) are not drawn.
+ * +0x2bcd8): ported from the disasm, unverified.
+ * PORT-DEBT(render-coupled, FUN_00470a46): the visitor's two sprites (chars
+ * 47 / 48 at DAT_073a8b38 / b44, shown while [0x24]) are not drawn.
  */
 #include "story_visitor.h"
 

@@ -215,8 +215,7 @@ static void merchant_hud_item_tooltip(IDirect3DDevice8 *dev)
     const item_record_t *r = &g_item.records[rec];
 
     /* Name colour = the live market price-trend (FUN_004361b2 via
-     * cs_news_price_trend — classifier ported in news_daily.c; retires the
-     * C3b PORT-DEBT(simplified, FUN_004361b2) neutral default).  Table per
+     * cs_news_price_trend — classifier ported in news_daily.c).  Table per
      * asm 409c01-409c3f: ≥2 ff0000 red / 1 ff4d4d light-red / 0 7f7f7f
      * neutral / -1 4d4dff light-blue / ≤-2 0000ff blue.  Neutral whenever
      * the daily-news list is empty (all pre-day-9 traces). */

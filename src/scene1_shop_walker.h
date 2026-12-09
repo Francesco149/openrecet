@@ -318,9 +318,8 @@ int  scene1_shop_walker_get_debug_pass_d_unlit(void);
  *
  * The logic is D3D-free and host-testable; the sprite RENDER is ported in
  * scene1_shop_walker.c (scene1_customer_npc_sprite_render / _shadow_render,
- * engine FUN_004705a3 / FUN_00470385).  Remaining deferred: the type-0x42
- * special-customer 0x43 re-skin pass + speech-bubble emit
- * (PORT-DEBT(cs-walker-special)), which never fires for the standard roster.
+ * engine FUN_004705a3 / FUN_00470385).  The type-0x42 special customer's
+ * sparkle is ported in scene1_shop_walker_helpers.c.
  *
  * Per-NPC slot = int32_t[CS_NPC_STRIDE] (engine stride 0x24 dw); a slot whose
  * dword CS_NPC_OFF_ACTIVE == -1 is free.  See scene1_shop_walker_helpers.c. */

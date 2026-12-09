@@ -12,8 +12,8 @@
  *   - the TITLE-screen Continue/load picker, via FUN_0049c644
  *     → title `(x, cursor, scroll, vscroll, hscroll, confirm-countdown)`.
  * The pause Save submenu is the first consumer ported (docs/plans/pause-menu.md
- * M4); the title picker render is the deferred PORT-DEBT(render) in
- * title_continue_picker.c and can adopt save_picker_render() later.
+ * M4); the title picker drives the same save_picker_render() too
+ * (scene_title_continue_render_panel, scene_title.c).
  *
  * ── What FUN_0049b556 draws (per visible card) ──
  *   The picker shows a vertical list of save-slot cards. The window is a
@@ -58,10 +58,9 @@
  *
  * The picker NAV (FUN_0047f5bc — U/D ±1 / L/R ±3 + the c894/c898 slide anims +
  * B-cancel) is ported in scene_pause.c as pause_save_submenu_update (M4b).
- * M4c PORT-DEBT(save-picker-commit / -overwrite): the A-confirm branch (empty
- * slot → commit / occupied → the "Overwriting file?" dialog), the COMMIT
- * itself (FUN_004905a8 disk write), and the dungeon-save warning — all behind
- * an A press the nav trace never makes, and behind the disk write.
+ * M4c: the A-confirm branch (empty slot → commit / occupied → the
+ * "Overwriting file?" dialog) and the COMMIT itself (FUN_004905a8 disk write)
+ * are ported in scene_pause.c (pause_save_commit_tick).
  */
 
 #ifndef OPENRECET_SAVE_PICKER_H

@@ -145,7 +145,7 @@ static void draw_background(IDirect3DDevice8 *dev,
          * (rmb:a,_): one RNG draw (NOT per-tile) jitters the shared tile Y by
          * (rng_next15()&0x1f)-16 while shake_bg is live (engine FUN_0046c9a2
          * L67507). Only the scroll path shakes — the static bg above does not.
-         * PORT-DEBT(deferred): the scroll path is untested until a scrolling
+         * Untested: the scroll path is unexercised until a scrolling
          * prologue bg is exercised; the prologue caps are static. */
         int sx = rt->scene.bg_scroll / 1000;
         float sy = 0.0f;

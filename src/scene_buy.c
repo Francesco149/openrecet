@@ -44,9 +44,9 @@ const char *scene_buy_format_string(void)
  * filenames come from the user's data files.  Without this the names table is
  * empty ⇒ both loaders see count==0 ⇒ no character art (text-only scene).
  *
- * PORT-DEBT(cs-stage-msg): the `seNN:` + `msg%02d:` arms (the customer's normal
- * per-line dialogue + its per-line grp/se index) are NOT parsed — the tutorial
- * uses the SCRIPTED machine's dialogue and its CHR ops drive b54c/b550 directly.
+ * The `seNN:` + `msg%02d:` arms (the customer's normal per-line dialogue + its
+ * per-line grp/se index) are parsed in customer_dialogue.c; the tutorial uses
+ * the SCRIPTED machine's dialogue and its CHR ops drive b54c/b550 directly.
  *
  * NOTE the engine name table is 20 slots/record but the sprite array is 10/page
  * (flat); a record with >10 grp slots bleeds into the next page engine-side.  The

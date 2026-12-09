@@ -254,7 +254,7 @@ void pause_menu_nav(void);
  * dispatched by pause_menu_update at sub_anim==10 when Save (type 3) is
  * selected. U/D ±1 + L/R ±3 over the 100-slot list with the c894/c898
  * slide anims; B cancels. The A-confirm + the commit (FUN_004905a8) are
- * M4c PORT-DEBT(save-picker-commit). Reads g_sim_buttons[0]; mutates the
+ * M4c, ported (pause_save_commit_tick). Reads g_sim_buttons[0]; mutates the
  * g_pause_save_* picker state. */
 void pause_save_submenu_update(void);
 
@@ -265,8 +265,8 @@ void pause_save_submenu_update(void);
 void pause_options_submenu_update(void);
 
 /* FUN_0047ff40 — the Items (type 1) inventory-grid nav (sub_anim==10, Items
- * selected). HOUSE path: one frame of display_menu_update + B-close; the place /
- * use-item paths are dungeon-only PORT-DEBT(pause-items-dungeon). Reads
+ * selected). HOUSE path: one frame of display_menu_update + B-close; the dungeon
+ * bag (mode 6) + the use / throw confirm paths are ported too. Reads
  * g_sim_buttons[0] (via display_menu_update); mutates the display-menu cursor +
  * the submenu close state. */
 void pause_items_submenu_update(void);

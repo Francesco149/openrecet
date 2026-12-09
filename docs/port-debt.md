@@ -11,20 +11,20 @@ the answer to *"what's still faked in code that looks done?"*
 
 ## Summary
 
-- total open debts: **36**
-- distinct retiring engine functions: **27**
+- total open debts: **43**
+- distinct retiring engine functions: **34**
 
 | kind | count | meaning |
 |------|------:|---------|
-| stub | 11 | wired call boundary, body incomplete |
+| stub | 14 | wired call boundary, body incomplete |
 | synthetic-data | 0 | hand-made table standing in for real engine data |
 | simplified | 7 | reduced control flow / state machine vs retail |
 | hardcode | 1 | fixed constant where the engine computes/sources it |
 | scaffold | 0 | sanity-test plumbing, no engine counterpart (NONE) |
 | force-flag | 0 | `--force-*` injection standing in for real sourcing |
-| render-coupled | 12 | the sim side matches retail; a draw / asset side effect is missing |
+| render-coupled | 15 | the sim side matches retail; a draw / asset side effect is missing |
 | oob | 3 | retail reads past a table on bad data; the port does not mirror the garbage |
-| structure | 2 | code shape differs from retail (split / duplicated model); behaviour equal |
+| structure | 3 | code shape differs from retail (split / duplicated model); behaviour equal |
 
 ## By retiring engine function
 
@@ -45,20 +45,27 @@ the answer to *"what's still faked in code that looks done?"*
 | FUN_00432e50 | 1 |
 | FUN_00435dcd | 1 |
 | FUN_00457714 | 1 |
+| FUN_00462403 | 1 |
 | FUN_00465db4 | 1 |
 | FUN_00468ddc | 1 |
 | FUN_00469b3a | 1 |
+| FUN_0046a336 | 1 |
 | FUN_0046c9a2 | 1 |
+| FUN_00470a46 | 1 |
 | FUN_00473c03 | 1 |
+| FUN_00480b65 | 1 |
 | FUN_00485f8c | 1 |
+| FUN_0048a833 | 1 |
 | FUN_0048e49c | 1 |
 | FUN_0048f87c | 1 |
 | FUN_00490e56 | 1 |
+| FUN_0049404b | 1 |
 | FUN_0049a59e | 1 |
+| FUN_0049b4f4 | 1 |
 | FUN_004cdd9f | 1 |
 | scene1-rng-stream-parity.md | 1 |
 
-## stub (11)
+## stub (14)
 
 | retire | location | what's synthetic |
 |--------|----------|------------------|
@@ -66,13 +73,16 @@ the answer to *"what's still faked in code that looks done?"*
 | FUN_0040a765 | src/scene1_hud.c:412 | the pages of entries 8 (news summary) and |
 | FUN_0040cea6 | src/movie.c:102 | the BGM stream's loop (FUN_0040cf88, |
 | FUN_00435dcd | src/stage_post_load.c:222 | modes outside 0..5 read the caps past |
+| FUN_00462403 | src/scene1_camera.c:487 | tiers 2 / 3 also ease the camera angle |
 | FUN_00468ddc | src/customer_service.c:1264 | an index < -1 or >= 32 with its mod-32 bit |
+| FUN_0046a336 | src/encyclopedia.c:658 | the adventurer icon grid (mode != 4, one |
 | FUN_0046c9a2 | src/scene1_dialogue_run.c:133 | box_pos_mode/off (DAT_005c7984/80) are |
 | FUN_00473c15 | src/scene1_preload.c:329 | the floor's render assets (see |
 | FUN_00473c15 | src/scene1_preload.c:375 | the floor's render assets — the enemy |
 | FUN_00473c15 | src/scene_adv_guild.c:381 | the dungeon loader arm (FUN_00474a9a's |
 | FUN_0048e49c | src/scene_day_end.c:172 | the |
 | FUN_0049a59e | src/scene.c:157 | the rest of the arm (the |
+| FUN_0049b4f4 | src/title_continue_picker.c:52 | codes 4 / 6 (New Game+ / Survival) run |
 
 ## synthetic-data (0)
 
@@ -104,22 +114,25 @@ _none_
 
 _none_
 
-## render-coupled (12)
+## render-coupled (15)
 
 | retire | location | what's synthetic |
 |--------|----------|------------------|
 | FUN_00409925 | src/scene1_player_ctrl.c:1751 | the menu, note, lecture and |
 | FUN_00452809 | src/scene1_tutorial_dispatch.h:13 | the arms that call FUN_00452809 arm |
 | FUN_00452809 | src/scene_adv_guild.c:258 | the blackout (DAT_0438bf74, a draw quad) |
-| FUN_00452809 | src/scene_guild.c:586 | the blackout quad, as at the tutorial sites). |
+| FUN_00452809 | src/scene_guild.c:587 | the blackout quad, as at the tutorial sites). |
 | FUN_00457714 | src/scene1_walker_pass_init.c:522 | the movers (DAT_0438c150, |
-| FUN_00469b3a | src/customer_service.c:2461 | the item info panel's texts also run |
+| FUN_00469b3a | src/customer_service.c:2462 | the item info panel's texts also run |
+| FUN_00470a46 | src/story_visitor.c:6 | the visitor's two sprites (chars |
 | FUN_00474d92 | src/dungeon_flow.c:2727 | the |
 | FUN_00474d92 | src/dungeon_results.c:152 | the dungeon's D3D teardown |
 | FUN_00474d92 | src/scene1_player_ctrl.c:841 | the engine frees the shop |
+| FUN_00480b65 | src/scene_pause.c:2050 | the Status (type 0) page render — |
 | FUN_00485f8c | src/scene1_player_ctrl.c:1427 | the carried table's items (drawn |
 | FUN_0048670f | src/scene1_player_ctrl.c:2334 | the eye / lookat writes); the |
-| FUN_0048f87c | src/scene_pause.c:1621 | the results screen's assets |
+| FUN_0048f87c | src/scene_pause.c:1622 | the results screen's assets |
+| FUN_0049404b | src/scene_guild.c:1486 | the cursor-row |
 
 ## oob (3)
 
@@ -129,10 +142,11 @@ _none_
 | FUN_0042df55 | src/actor_ai.c:147 | rows past the enemylist |
 | FUN_0042df55 | src/actor_ai.c:185 | a type outside enemy.txt reads past DAT_005c241c |
 
-## structure (2)
+## structure (3)
 
 | retire | location | what's synthetic |
 |--------|----------|------------------|
 | FUN_0041f4a6 | src/actor_table.h:17 | fold its users onto g_actor. |
 | FUN_0048670f | src/scene1_sim.c:191 | one retail-shaped master tick. |
+| FUN_0048a833 | src/dungeon_party.h:16 | two models of one engine fn — the |
 
