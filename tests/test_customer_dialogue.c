@@ -9,8 +9,8 @@
 #include <stdlib.h>
 #include "../src/customer_dialogue.h"
 
-/* CRLF blob mirroring the real kyaku/<name>.txt shape: grp/se header blocks
- * (ignored), a `/` comment + blank line (skipped), then msg lines exercising
+/* CRLF blob mirroring the real kyaku/<name>.txt shape: grp header (ignored),
+ * a seNN: voice-path line (se_path[NN]), a `/` comment + blank line (skipped), then msg lines exercising
  * sprite ids, the "sno" no-voice marker vs a numeric voice, multiple variants
  * of one type (count increments), and a <C> tag kept raw in the text. */
 static const char *DLG_BLOB =
@@ -29,6 +29,10 @@ int test_kyaku_dialogue_parse_fields(void)
     kyaku_dialogue_t *d = (kyaku_dialogue_t *)calloc(1, sizeof(*d));
     T_ASSERT(d != NULL);
     kyaku_dialogue_parse(DLG_BLOB, strlen(DLG_BLOB), d);
+
+    /* seNN:path → se_path[NN] (record +0x1444 + NN*0x100); others empty. */
+    T_ASSERT(strcmp(d->se_path[0], "bin/se/foo.bin") == 0);
+    T_ASSERT_EQ_I(d->se_path[1][0], 0);
 
     /* per-type variant counts (grp/se/comment/blank contributed nothing). */
     T_ASSERT_EQ_I(d->count[0], 1);

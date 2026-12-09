@@ -81,7 +81,23 @@ void kyaku_dialogue_parse(const char *blob, size_t size, kyaku_dialogue_t *out)
 
             out->count[type] = variant + 1;
         }
-        /* grp (standee art → scene_buy) + se (audio) blocks are ignored here. */
+        /* seNN:path — the voice clip table (all_ida.c 83811-83836): NN =
+         * atoi(line+2), path = line+5 up to EOL, 0x100 bytes max (a 256-char
+         * path stays unterminated in the engine; we truncate).  The engine
+         * warns on NN >= 60 but still writes out of the table — we drop it. */
+        if (n >= 5 && line[0] == 's' && line[1] == 'e') {
+            int nn = atoi(line + 2);
+            if (nn >= 0 && nn < KYAKU_DLG_SE_SLOTS) {
+                const char *src = line + 5;
+                int t = 0;
+                while (src[t] != '\0' && t < KYAKU_DLG_SE_LEN - 1) {
+                    out->se_path[nn][t] = src[t];
+                    t++;
+                }
+                out->se_path[nn][t] = '\0';
+            }
+        }
+        /* grp (standee art → scene_buy) is ignored here. */
     }
 }
 

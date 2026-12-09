@@ -1930,14 +1930,15 @@ static void cs_digit_count(void)
  * f404 sell) to the player's gold. */
 static void cs_digit_edit(void)
 {
-    if (s_in_held & 2) s_b560 = (s_b560 + 8) % 7;   /* R (SE 0x146) */
-    if (s_in_held & 1) s_b560 = (s_b560 + 6) % 7;   /* L */
+    /* Each direction bit plays SE 326 (FUN_00499519(0x146)), all_ida.c 63100-63129. */
+    if (s_in_held & 2) { s_b560 = (s_b560 + 8) % 7; audio_play_se_by_id(0x146); } /* R */
+    if (s_in_held & 1) { s_b560 = (s_b560 + 6) % 7; audio_play_se_by_id(0x146); } /* L */
     int mul = 1, val = s_price_ask;
     for (int i = s_b560; i != 0; i -= 1) { val /= 10; mul *= 10; }
     val %= 10;
     s_price_ask -= mul * val;
-    if (s_in_held & 4) val += 1;                    /* U */
-    if (s_in_held & 8) val -= 1;                    /* D */
+    if (s_in_held & 4) { val += 1; audio_play_se_by_id(0x146); }   /* U */
+    if (s_in_held & 8) { val -= 1; audio_play_se_by_id(0x146); }   /* D */
     s_price_ask += mul * val;
     if (s_price_ask < 1)
         s_price_ask = 1;
@@ -1949,8 +1950,8 @@ static void cs_digit_edit(void)
 }
 
 /* ── FUN_004622d9 — the price-confirm input poll (Yes/No + patience) ──────────
- * Returns 1 = commit (patience spent), 2 = cancel, 0 = continue.  PORT-DEBT
- * (cs-poll-fx): the cursor placement (FUN_00435710) + SE (FUN_00499519). */
+ * Returns 1 = commit (patience spent), 2 = cancel, 0 = continue.  SEs per
+ * all_ida.c 65172-65194: Z 0x143, X 0x13d, toggle 0x146 (after the slide). */
 static int cs_input_poll(void)
 {
     int ret = 0;
@@ -1960,15 +1961,17 @@ static int cs_input_poll(void)
         if (s_in_pressed & 0x10) {              /* Z */
             if (s_b540 == 0) s_b590 = 1;        /* Yes → start the commit countdown */
             else ret = 2;                       /* No → cancel */
+            audio_play_se_by_id(0x143);         /* FUN_00499519(323) */
         } else if (s_in_pressed & 0x20) {       /* X → cancel */
             ret = 2;
+            audio_play_se_by_id(0x13d);         /* FUN_00499519(317) */
         } else if (s_in_pressed & 0xc) {        /* up/down → toggle Yes/No */
             s_b540 ^= 1;
             /* FUN_00435710 — slide the hand-cursor to the toggled row (x=192,
-             * y=b540·0x30 + base; base 210 for the buy menu b5a8==3, else 386).
-             * PORT-DEBT(cs-poll-fx): the SE 0x146 (audio) is still stubbed. */
+             * y=b540·0x30 + base; base 210 for the buy menu b5a8==3, else 386). */
             title_save_dialog_cursor_slide(192.0f,
                 (float)(s_b540 * 0x30) + (s_b5a8 == 3 ? 210.0f : 386.0f));
+            audio_play_se_by_id(0x146);         /* FUN_00499519(326) */
         } else {
             return 0;
         }
@@ -2261,9 +2264,9 @@ lab_b608_3:
             cs_offer_up();                         /* FUN_00460161 — the customer offer */
             s_b590 = 0;
             s_b540 = 0;
+            audio_play_se_by_id(0x143);            /* FUN_00499519(323), all_ida.c 65073 */
             /* FUN_00435693 — snap the hand-cursor to the Yes/No row (x=192,
-             * y=b540·0x30 + 386; b540 just zeroed → Yes).  The snap also shows
-             * it.  PORT-DEBT(cs-offer-fx): the SE 0x143 (audio) is still stubbed. */
+             * y=b540·0x30 + 386; b540 just zeroed → Yes).  The snap also shows it. */
             title_save_dialog_cursor_snap(192.0f, (float)(s_b540 * 0x30) + 386.0f);
         }
     } else {
@@ -2281,6 +2284,7 @@ lab_b608_3:
                         ((s_in_pressed & 0x10) == 0 && (s_in_cur & 0x20) == 0))
                         goto lab_tail;
                     s_b55c = 0;
+                    audio_play_se_by_id(0x144);    /* FUN_00499519(324), all_ida.c 65132 */
                     goto lab_advance_pc;
                 }
 lab_prid_wait:                                     /* b608 == 1 (PRID) */
@@ -2478,8 +2482,8 @@ static void cs_dialogue_reveal_tick(void)
  * PORT-DEBT(cs-dlg-override): the DAT_073dddb8 scripted-override variant table
  * (data/buysell.txt) is not modeled — we always take the rng branch, matching
  * the verified-1:1 consumption in this flow (the override is inactive here).
- * PORT-DEBT(cs-voice): the voice id (+0x5b38) is parsed but playback (FUN_0049933c
- * on record+voice*0x100+0x1444) is audio, not wired. */
+ * Voice: voice[s] >= 0 plays the record's se_path[voice] (FUN_0049933c on
+ * record + voice*0x100 + 0x1444, all_ida.c 63697-63701) after the sprite store. */
 static void cs_pick_line(int rec_index, int type, int slot)
 {
     const kyaku_dialogue_t *dlg = kyaku_dialogue_get(rec_index);
@@ -2502,13 +2506,16 @@ static void cs_pick_line(int rec_index, int type, int slot)
 
     s_cs_variant = variant;                    /* mirror retail _DAT_0730b5e0 (trace probe) */
     int s = variant + type * KYAKU_DLG_VARIANTS;
-    int32_t sprite = 0;
+    int32_t sprite = 0, voice = -1;
     const char *text = "...";                  /* fallback if the script is absent */
     if (dlg != NULL && (unsigned)s < (unsigned)KYAKU_DLG_SLOTS) {
         sprite = dlg->sprite[s];
-        text   = dlg->text[s];                 /* voice = dlg->voice[s] (PORT-DEBT) */
+        voice  = dlg->voice[s];
+        text   = dlg->text[s];
     }
     if (slot == 0) s_b54c = sprite; else s_b550 = sprite;   /* (&b54c)[slot] */
+    if (voice >= 0 && voice < KYAKU_DLG_SE_SLOTS)
+        audio_play_se_file(dlg->se_path[voice]);           /* FUN_0049933c */
     cs_split_line(text);                        /* sets b558/b548/b270 (+ <C>) */
 }
 
@@ -3119,9 +3126,9 @@ static void cs_live_machine(void)
                 s_b534 = 0xf;                   /* → decision */
                 s_b590 = 0;
                 s_b540 = 0;
+                audio_play_se_by_id(0x143);     /* FUN_00499519(323), all_ida.c 67876 */
                 /* FUN_00435693 — snap the hand-cursor to the Yes/No row (x=192,
-                 * y=b540·0x30 + 386; b540 just zeroed → Yes); the snap shows it.
-                 * PORT-DEBT(cs-offer-fx): the SE 0x143 (audio) is still stubbed. */
+                 * y=b540·0x30 + 386; b540 just zeroed → Yes); the snap shows it. */
                 title_save_dialog_cursor_snap(192.0f, (float)(s_b540 * 0x30) + 386.0f);
             }
             goto lab_tail;

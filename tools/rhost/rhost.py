@@ -1883,7 +1883,59 @@ def cmd_portse(a):
     if len(diff) > 40:
         print(f"  … {len(diff) - 40} more")
     print(f"logs: {wl}  {pa}")
+    print("PORTSE " + json.dumps({"scenario": name, "retail": len(R), "port": len(P), "same_prefix": k,
+                                  "first": [R[k] if k < len(R) else None, P[k] if k < len(P) else None],
+                                  "diff": {key: [cr[key], cp[key], fr[key][:1], fp[key][:1]] for key in diff}}))
     return 0 if not diff and k == n else 1
+
+
+def cmd_portse_all(a):
+    """`portse` over every scenario (or SCEN.. / --only RE), -j at once: the scenarios whose SE stream differs and
+    the SE keys summed over the corpus (which sound the port misses / adds, and where first)"""
+    import collections
+    import concurrent.futures
+    names = a.scenarios or scenario_names()
+    if a.only:
+        names = [n for n in names if re.search(a.only, n)]
+    prebuild(a)
+    env = dict(os.environ, RHOST_PREBUILT="1", RHOST_BIN_DIR=bin_dir(), RHOST_PORT_DIR=port_dir(),
+               RHOST_PORT_EXE=keep_port_exe())
+
+    def one(n):
+        cmd = [sys.executable, os.path.abspath(__file__), "portse", n, "--target", a.target, "-j", "1",
+               "--wine-timeout", str(a.wine_timeout)] + (["--headless"] if a.headless else [])
+        r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+        m = re.search(r"^PORTSE (\{.*\})\s*$", r.stdout, re.M)
+        if m:
+            return json.loads(m.group(1))
+        err = (r.stderr.strip().splitlines() or r.stdout.strip().splitlines() or ["?"])[-1]
+        return {"scenario": n, "error": err[:160]}
+    rows, t0 = [], time.time()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
+        for row in (f.result() for f in concurrent.futures.as_completed([ex.submit(one, n) for n in names])):
+            rows.append(row)
+            if "error" in row:
+                print(f"  error     {row['scenario']:36s} {row['error']}", flush=True)
+            else:
+                same = not row["diff"] and row["same_prefix"] == min(row["retail"], row["port"])
+                print(f"  {'identical' if same else 'differs':9s} {row['scenario']:36s} retail {row['retail']:6d} port "
+                      f"{row['port']:6d}" + ("" if same else f"  first #{row['same_prefix']} {row['first']}"), flush=True)
+    tot = collections.defaultdict(lambda: [0, 0, 0, None])
+    for row in rows:
+        for key, (r, p, fr, fp) in row.get("diff", {}).items():
+            t = tot[key]; t[0] += r; t[1] += p; t[2] += 1
+            t[3] = t[3] or f"{row['scenario']}@f{(fr or fp or ['?'])[0]}"
+    ok = sum(1 for r in rows if "error" not in r and not r["diff"] and r["same_prefix"] == min(r["retail"], r["port"]))
+    print(f"portse: {ok} / {len(rows)} identical, {sum('error' in r for r in rows)} errors, {time.time() - t0:.0f}s")
+    print("SE keys that differ (summed): retail / port / scenarios / first")
+    for key, (r, p, ns, first) in sorted(tot.items(), key=lambda x: -abs(x[1][0] - x[1][1])):
+        print(f"  {key:44s} {r:6d} {p:6d} {ns:4d}  {first}")
+    out = os.path.join(LOCAL_RUNS, f"portse-all-{time.strftime('%Y%m%d-%H%M%S')}.jsonl")
+    with open(out, "w") as fo:
+        for row in sorted(rows, key=lambda r: r["scenario"]):
+            fo.write(json.dumps(row) + "\n")
+    print(f"rows: {out}")
+    return 0 if ok == len(rows) else 1
 
 
 def cmd_portshots(a):
@@ -2804,6 +2856,8 @@ def main():
     p = sp.add_parser("portframes"); p.add_argument("scenario"); p.add_argument("--at", type=int, required=True); common(p); p.set_defaults(fn=cmd_portframes)
     p = sp.add_parser("portanchors"); p.add_argument("scenario"); common(p); p.set_defaults(fn=cmd_portanchors)
     p = sp.add_parser("portse"); p.add_argument("scenario"); common(p); p.set_defaults(fn=cmd_portse)
+    p = sp.add_parser("portse-all"); p.add_argument("scenarios", nargs="*"); p.add_argument("--only"); common(p)
+    p.set_defaults(fn=cmd_portse_all)
     p = sp.add_parser("portstate"); p.add_argument("scenario"); p.add_argument("--va", required=True, help="hex VAs, e.g. 6023a0,438cc08")
     p.add_argument("--context", type=int, default=4)
     p.add_argument("--window", help="FROM:TO: compare only these frames")
