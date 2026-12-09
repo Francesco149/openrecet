@@ -1155,9 +1155,9 @@ static void player_ctrl_cc04_menu_body(void)
 
     if (r == 2) {                     /* CANCEL (all.c:87907) */
         s_cc04 = 0;                                  /* DAT_0438cc04 = 0 */
-        stage_load_pulse_set_active(0);              /* FUN_004682d0: slide out */
         title_save_dialog_cursor_set_visible(0);     /* FUN_00435612: hide cursor */
-        audio_play_se_by_id(0x143);  /* FUN_00499519(0x143), LAB_0048917a — fixed id, no RNG */
+        stage_load_pulse_set_active(0);              /* FUN_004682d0: slide out */
+        audio_play_se_by_id(0x13d);  /* FUN_00499519(317), 0x489175 push 0x13d — the cancel SE */
         return;
     }
 

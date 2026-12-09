@@ -46,10 +46,10 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
 4. **Legacy traces with Frida-era `{rngseed}` pins** (`day2-save-commit` 62 pins, the `cad868` first-customer family):
    the pins re-seed both sides and can hide divergences → replace with `rd`-authored or `rhost.py record`ed traces;
    `_probe-dayend-rngcs` has no flat form.
-5. **Sound** (`rhost.py portse`, new 2026-12-09; `findings/port-gaps-2026-12-09.md` §2): the SE / voice call stream
-   is identical in dungeons, title, pause, guild; the dialogue advance SE fixed (house-idle identical). Open: the shop
-   (haggle SEs 0x143 / 0x144 / 0x146, Recette's and the customers' voice lines; in progress), then `portse` over the
-   whole corpus (a batch mode + a gate kind).
+5. **Sound:** the SE / voice call stream is identical to retail over the whole corpus (`rhost.py portse-all`
+   2026-12-09: 223 / 223, `findings/port-gaps-2026-12-09.md` §2; 4 `portse` gate rows). Not compared: what the calls
+   sound like (BGM, mixing, volumes, the DirectMusic backend) — ears only. Open: SE 710 at FUN_00461c00's detail card
+   (IDA 64846 / 64854; no recording opens it); a voice id with no `seNN:` line (retail calls with "", the port skips).
 6. **Render parity:** logic is hashed every tick; pixels are not. Live render gaps from the legacy-tag audit: the pause
    Status page, the tier 2 / 3 counter camera, the arrival banner / news ticker, the encyclopedia grid, the day-8
    visitor's sprites. Render-side debts (`render-coupled` /

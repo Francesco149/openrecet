@@ -50,10 +50,13 @@ code or code the game never calls.
 
 What is left:
 
-- **Graphics and sound** are checked much less than game logic. A handful of
-  things are known not to be drawn yet (the sun sprite, two of Tear's info
-  pages, the shop behind the day-end screen). Game state is hashed every tick,
-  but pixels and audio are compared by eye and ear.
+- **Graphics** are checked much less than game logic. A handful of things are
+  known not to be drawn yet (the sun sprite, two of Tear's info pages, the pause
+  Status page, the shop behind the day-end screen). Game state is hashed every
+  tick, but pixels are compared by eye.
+- **Sound:** every sound effect and voice line is played on the same frame as
+  in the original, over every recording. How it sounds (music, mixing) is
+  judged by ear.
 - **43 known shortcuts** in the code, tagged `PORT-DEBT` and listed in
   [`docs/port-debt.md`](docs/port-debt.md), most of them drawing-only.
 - **Paths no recording has reached yet**, such as rare branches of a few fights.

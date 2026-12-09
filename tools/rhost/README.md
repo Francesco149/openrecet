@@ -164,8 +164,8 @@ A trace may carry recet.ini overrides as a header op `{"ini": "setup.s_easydisp=
 thread through a helper thread's SetThreadContext) and logs each write to `watchwrite.log`:
 `ww fN VA=newvalue eip=<after the store> < return addresses` (the EBP chain); `--ww-frames A:B`
 limits the log. `--watch-exec VA[,..]` shares the 4 registers: an execute trap logs
-`wx fN VA eax= ecx= edx= esi= edi= a1= a2= [s1="text"] < callers` each time the instruction runs (a1 / a2 =
-[esp+4] / [esp+8], the first stack args at a function entry; s1 = a1 as a string when it points at text; a function's
+`wx fN VA eax= ecx= edx= esi= edi= ra= a1= a2= [s1="text"] < callers` each time the instruction runs (ra / a1 / a2 =
+[esp] / [esp+4] / [esp+8]: the return address, the first stack args at a function entry; s1 = a1 as a string when it points at text; a function's
 path: trap its branch targets). `portse` builds on it (the SE stream). The traps don't touch retail memory; `run` fetches the log.
 
 `portblock` compares, at one frame, retail's `--dump-at` memory against the port's

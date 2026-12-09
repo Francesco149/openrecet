@@ -2165,6 +2165,7 @@ GATE_KEYS = ("save:", "anchors:", "first ", "window", "IDENTICAL", "frames with"
 GATES += [("portstate", "guild-item-limit", "9642c00,438b148")]   # guild mode, the message-box counter (FUN_00434ceb)
 GATES += [("portstate", "title-options-save-clear", "9643510,9643540,9643358,964335c,9643360,9643364,9643368,9643548,9643560")]   # the title menu rebuilt after Clear Save Data (FUN_0049a43d), the confirm, the dirty flag
 GATES += [("portstate", "guild-unpause-equip-buzz", "438abf4,438abf8,438b150,438ac18")]   # the hand cursor the adv-guild unpause snaps back (FUN_0045bd36)
+GATES += [("portse", s) for s in ("house-idle", "shop-session-week3", "change-tables-l16", "dungeon1-run")]   # the SE / voice stream (2026-12-09: 223 / 223 identical)
 
 def gate_rows(a):
     only = re.compile(a.only) if a.only else None
@@ -2178,7 +2179,7 @@ def cmd_gates(a):
     if a.jobs > 1 and len(rows) > 1:
         return gates_parallel(a, rows)
     import contextlib, copy, io
-    fns = {"portsave": cmd_portsave, "portanchors": cmd_portanchors, "portrng": cmd_portrng, "portstate": cmd_portstate}
+    fns = {"portse": cmd_portse, "portsave": cmd_portsave, "portanchors": cmd_portanchors, "portrng": cmd_portrng, "portstate": cmd_portstate}
     fails = 0
     for kind, scen, *win in rows:
         b = copy.copy(a)

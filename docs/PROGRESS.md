@@ -7,6 +7,15 @@ the test harness has coverage metrics worth reporting.
 > `port-ledger.{json,md}` (per-function port status). This log is the dated
 > narrative; don't hand-track per-subsystem "done/not-done" status here.
 
+## 2026-12-09 — the sound stream matches retail over the corpus
+`rhost.py portse` / `portse-all`: retail's SE pump (FUN_00499c63) and file / voice plays (FUN_0049933c) trapped with
+their arguments (`--watch-exec` now logs `ra=` / `a1=` / `a2=` / `s1=`), against the port's `--audio-trace`. First
+sweep: dungeons / title / pause / guild identical; dialogue and shop not — every dialogue advance was silent, the haggle
+had no digit / Yes-No / offer SEs, and no customer or Recette voice line ever played (the dialogue file's `seNN:`
+table was not parsed). Ported, plus the house item window's cancel SE (0x13d, not 0x143). **223 / 223 identical**;
+4 `portse` gate rows. Same day: the 67 legacy kindless PORT-DEBT markers audited (41 stale retired, live ones
+registered: 36 → 43; `findings/port-gaps-2026-12-09.md`).
+
 ## 2026-12-09 — docs current again; STATUS measures the game code and retail coverage
 README status rewritten (the whole game ported and verified on every recorded path; what is left). `FRONT.md` cut to
 open work only (the full 2026-10..11 front: `archive/FRONT-2026-12-09-full.md`). `STATUS.md`: the headline counted the
