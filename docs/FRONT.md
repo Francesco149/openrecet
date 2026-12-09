@@ -13,13 +13,14 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
 ### Where it stands (2026-12-09)
 - **The whole game is ported and verified on every recorded path**: prologue → shop days → all five dungeons
   (Lapis 1F..100F, Crystal Nightmare 1F..30F), every boss, every adventurer joining, the story scenes, the ending,
-  New Game+, Endless, both Survival modes, Boss Rush. Last gate run **222/222** (160 scenarios, Windows `-j8`,
-  2026-11-24); corpus triage identical except legacy traces (below). History: `PROGRESS.md`.
+  New Game+, Endless, both Survival modes, Boss Rush. Last gate run **226/226** (Windows `-j8`, 1209 s,
+  2026-12-09, port cd49fab4; incl. 4 `portse` sound rows); corpus triage identical except legacy traces (below). History: `PROGRESS.md`.
 - **Retail coverage** (`findings/retail-coverage.md`, headline in `STATUS.md`): 85.0 % of the game code's basic blocks
   run in some recording (223 scenarios, 2026-12-09); every unreached sim function is a debug path or dead code (mapped).
-- **Port source unchanged since d773cbdd (2026-11-24)**; 2026-11-25..12-08 went to mod-loader findings.
+- **2026-12-09:** the sound stream matched to retail (223 / 223), the legacy PORT-DEBT markers audited; before that
+  2026-11-25..12-08 went to mod-loader findings.
 - **What is left** = the open items below: 43 registered PORT-DEBTs (mostly render side), a few known state
-  residuals, reachable-but-unrecorded branches, and render / audio parity (checked far less than logic).
+  residuals, reachable-but-unrecorded branches, and render parity (checked far less than logic).
 
 ### Open — port parity (agents can do these without the owner)
 1. **Sim-relevant PORT-DEBTs** (`port-debt.md`):
@@ -29,9 +30,9 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
    - `scene.c` save bank pinned to 0 (retail: DAT_0438b1e0); `sim.c` loading pump: the legacy `{bgnpcseed}` pin hides
      an unknown draw sequence in retail's primary load (`scene1-rng-stream-parity.md`).
    - FUN_0046c9a2 dialogue `windowpos` handler (box_pos_mode / off) unresolved.
-   - 67 legacy kindless `PORT-DEBT(tag)` markers in `src/` are not in the registry (`findings/port-gaps-2026-12-09.md`
-     §1: 41 stale, 10 cross-refs, the rest live) → delete the stale ones, re-tag the live ones in the registered shape.
-     Live sim: the NG+ / Survival picker lists all slots (retail's FUN_0049b4f4 filters to finished banks).
+   - FUN_0049b4f4 (`title_continue_picker.c`): the NG+ / Survival picker lists all 100 slots; retail lists the present
+     slots with mode 3 only → port the list + confirm mapping, then a crafted save whose first finished slot ≠ 0
+     (`newgame-plus` / `survival-*` pick slot 0, so they match today).
 2. **Known state residuals** (seen in portstate / portblock, not hashed):
    - INGAME order: retail ticks FUN_00406584 (hand slide) BEFORE the dialogue / choice poll (LABEL_112), the port after
      (choice-box slide countdown 1 ahead, 3 scenarios).
@@ -61,12 +62,8 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
    identical on the paths it runs, so convert only where a divergence points.
 
 ### Open — tools / infrastructure
-- **Windows box RAM** (memslammer 2026-11-25: byte-wide error after 178 s; owner loosened settings). `win` results
-  2026-11-07..25 that were state-only and never reproduced are suspect. Once clean, retest on `--target win`:
-  `det intro-iv2-v3 -n 4` + `headless-check intro-iv2-v3`; `skip-check 414ee2 arma-weapons --mask …` (wine AND win;
-  `arw-1`'s state-hash MISMATCH); `snap-check charme-skills` (undo / write-tracking residue); one `gates -j8` +
-  `headless-check --target win`.
-- Savestate write tracking: a write fault's exception frame lands on the game stack (one heap dword, one scenario;
+- Savestate write tracking: a write fault's exception frame lands on the game stack (one heap dword; reproduced on the
+  clean box 2026-12-09: `snap-check charme-skills` PASS with residue in the tracked first pass, restore exact;
   `findings/headless-savestates.md` §3 has two fix designs). One live-session crash (c0000005 at 7aef924a after a
   dungeon results page under `rd play --watch`) not reproduced.
 - wine: bounded podman container.
@@ -78,14 +75,13 @@ Installed (FPC-1..4); no pieces yet (`rhost.py session-status`). FPC-5 (`playpas
 `python3 tools/rhost/rhost.py gates` (Windows `-j 8`, ~30 min; `--target wine` works without the box, slower). Rows:
 portsave / portrng / portanchors / portstate over the corpus (`GATES` in `rhost.py`). For a new split: `triage`, then
 `portblock S --at F-1,F` + port `--watch-write` (pin the exe with `RHOST_PORT_EXE`). Pure functions: `rhost.py verify`
-(shadow hooks), `tools/oracle/`.
+(shadow hooks), `tools/oracle/`. Sound: `portse` / `portse-all`.
 
 ### Human queue (report at session end; ranked by what it unblocks)
-1. **Windows RAM**: is memslammer clean now? (unblocks the four `win` retests above; agents run them).
-2. **Free-play capture**: on the Windows desktop, double-click **Recettear capture** and play as you like (close the
+1. **Free-play capture**: on the Windows desktop, double-click **Recettear capture** and play as you like (close the
    window to stop; re-launch resumes). Every save becomes a scenario + an `rd` start point on a *played* lineage —
    the agents' late-game probes (weeks 3–5, the ending, NG+, levels 10 / 16 / 17) run on saves crafted from the
    day-14 / day-22 played saves, which are not states the game produced. Agent side: `rhost.py session-status`.
-3. **Eyes / ears** for what the hashes cannot judge: run the nightly `openrecet.exe` next to `recettear.exe` and report
+2. **Eyes / ears** for what the hashes cannot judge: run the nightly `openrecet.exe` next to `recettear.exe` and report
    anything that looks or sounds different (the render / audio debts above are the known ones).
 <!-- FRONT:END -->

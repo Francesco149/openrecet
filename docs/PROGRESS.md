@@ -7,6 +7,14 @@ the test harness has coverage metrics worth reporting.
 > `port-ledger.{json,md}` (per-function port status). This log is the dated
 > narrative; don't hand-track per-subsystem "done/not-done" status here.
 
+## 2026-12-09 — the Windows box's RAM is clean; the suspect `win` results re-checked
+memslammer failed on 2026-11-25 (a byte-wide error after 178 s); the owner reports 5 h+ clean after loosening the
+memory settings. Retests on `--target win`: `det intro-iv2-v3 -n 4` PASS (pointer slots only) + `headless-check
+intro-iv2-v3` IDENTICAL (the f71 873 / 874 / 1,016-draw story stays closed); `skip-check 414ee2 arma-weapons` equal on
+win AND wine (`arw-1`'s state-hash MISMATCH was not the render skip); `snap-check charme-skills` PASS, restore exact
+(the write-tracking residue of the first tracked pass reproduces on good RAM: the known tool issue, not memory);
+**`gates -j8` 226/226** (1209 s) and **`headless-check --target win` 223/223 IDENTICAL** (4,160,826 frames, 973 s).
+
 ## 2026-12-09 — the sound stream matches retail over the corpus
 `rhost.py portse` / `portse-all`: retail's SE pump (FUN_00499c63) and file / voice plays (FUN_0049933c) trapped with
 their arguments (`--watch-exec` now logs `ra=` / `a1=` / `a2=` / `s1=`), against the port's `--audio-trace`. First
