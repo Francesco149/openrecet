@@ -838,7 +838,7 @@ int player_ctrl_worldmap_exit_stage2(void)
          * shop / home).  The world-map init (FUN_0049de20, run on the worker
          * spawned below) reads this to snap the destination cursor. */
         scene_worldmap_set_sel_dest(0);
-        /* PORT-DEBT(house-teardown, FUN_00474d92): the engine frees the shop
+        /* PORT-DEBT(render-coupled, FUN_00474d92): the engine frees the shop
          * textures/meshes here (all.c:487095) before the world-map load; the
          * port's per-scene sprite ownership makes this a no-op for now — the
          * world-map worker (case 8) loads its own slot-10 textures.  Revisit

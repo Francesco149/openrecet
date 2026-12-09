@@ -68,6 +68,47 @@ FRONT_MD = REPO / "docs" / "FRONT.md"
 INVENTORY_LADDER = ["discovered", "source-referenced", "implemented", "instrumented"]
 
 
+# End of the game code: above it sit the statically linked D3DX8 / MSVC CRT
+# (findings/retail-coverage.md), which the port does not reimplement.
+GAME_END = 0x4A0000
+
+COVERAGE_JSON = Path(__file__).resolve().parent.parent / "docs" / "coverage-summary.json"
+
+
+def read_coverage() -> dict | None:
+    """docs/coverage-summary.json (committed; `where.py summary` writes it)."""
+    try:
+        return json.loads(COVERAGE_JSON.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def render_coverage() -> str:
+    cv = read_coverage()
+    if not cv:
+        return "_No coverage summary (`docs/coverage-summary.json`): run `tools/rhost/where.py summary`._"
+    f = cv["functions"]
+    kb = lambda n: f"{n / 1024:.0f} KB"
+    return f"""Retail's own code, measured by running every recording ({cv['scenarios']} scenarios, batch
+`{cv['batch']}`) with a breakpoint on each basic block (`findings/retail-coverage.md`):
+
+```
+{cv['blocks_hit']:,} / {cv['blocks_total']:,} game-code blocks executed ({cv['pct_blocks_hit']}%)
+```
+
+| game function (< 0x4a0000) | count | bytes |
+|----------------------------|------:|------:|
+| executed, in the port      | {f['hit_ported']:>5} | {kb(f['hit_ported_bytes'])} |
+| executed, not in the port  | {f['hit_unported']:>5} | {kb(f['hit_unported_bytes'])} |
+| never executed, in the port | {f['unhit_ported']:>5} | {kb(f['unhit_ported_bytes'])} |
+| never executed, not in the port | {f['unhit_unported']:>5} | {kb(f['unhit_unported_bytes'])} |
+| IDA-only entries (padding, jmp thunks; not in the function table), executed / not | {f.get('hit_untracked', 0)} / {f.get('unhit_untracked', 0)} | {kb(f.get('hit_untracked_bytes', 0) + f.get('unhit_untracked_bytes', 0))} |
+
+The port is checked against those recordings every tick (RNG draws + state hashes) and by
+byte-identical `save.dat`s (`rhost.py gates` / `triage`; `FRONT.md` has the latest result). What
+the unexecuted and unported functions are: `findings/retail-coverage.md`."""
+
+
 def read_front() -> str:
     """Return the hand-edited 'current front' block from docs/FRONT.md (the text
     between the FRONT:BEGIN / FRONT:END markers).  Falls back to a stub if missing."""
@@ -139,15 +180,12 @@ def scan_src():
 
 
 def count_port_debt() -> int:
-    """Count PORT-DEBT(...) markers in src/ (the registry's headline number).
-
-    Independent re-derivation of tools/gen_port_debt.py's total so STATUS stays
-    self-contained — no read of the derived port-debt.json, no tool ordering
-    dependency. Both scans are pure functions of src/, so they agree."""
-    n = 0
-    for path in sorted(SRC.rglob("*.c")) + sorted(SRC.rglob("*.h")):
-        n += len(PORT_DEBT_RE.findall(path.read_text(errors="replace")))
-    return n
+    """The registry's headline number: tools/gen_port_debt.py's own scan of src/
+    (one regex, so STATUS and port-debt.md agree; mentions of a debt inside other
+    prose, without the `): desc` tail, are not debts)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gen_port_debt
+    return len(gen_port_debt.scan_src())
 
 
 def inventory_state(has_probe, has_stub, has_port_of, has_fun) -> str:
@@ -236,6 +274,16 @@ def summarize(entries, funcs, orphans, port_debt=0):
     # "referenced-or-better" = anything with a src marker (the old "touched").
     referenced_plus = instrumented + implemented_only + source_referenced_only
 
+    # Game code vs the statically linked libraries (D3DX8 / MSVC CRT, >= GAME_END;
+    # findings/retail-coverage.md): the port links the system DLLs instead, so
+    # only the game range measures how much of the engine is ported.
+    game = [e for va, e in real.items() if va < GAME_END]
+    game_ref = [e for e in game if e["inventory_state"] != "discovered"]
+    lib_ref = sum(1 for va, e in real.items()
+                  if va >= GAME_END and e["inventory_state"] != "discovered")
+    game_bytes = sum(e["size"] for e in game)
+    game_ref_bytes = sum(e["size"] for e in game_ref)
+
     counts = {
         "engine_functions_total": len(funcs),
         "non_thunk_functions": non_thunk,
@@ -248,6 +296,13 @@ def summarize(entries, funcs, orphans, port_debt=0):
         "inv_discovered": discovered_only,
         "referenced_or_better": referenced_plus,
         "pct_referenced_or_better": round(100.0 * referenced_plus / max(1, non_thunk), 1),
+        "game_functions": len(game),
+        "game_referenced": len(game_ref),
+        "game_bytes": game_bytes,
+        "game_referenced_bytes": game_ref_bytes,
+        "pct_game_referenced_bytes": round(100.0 * game_ref_bytes / max(1, game_bytes), 1),
+        "lib_functions": non_thunk - len(game),
+        "lib_referenced": lib_ref,
         # --- RUNTIME axis (no runtime evidence bound yet) ---
         "runtime_proven": runtime_proven,
         "pct_runtime_proven": round(100.0 * runtime_proven / max(1, non_thunk), 1),
@@ -284,7 +339,7 @@ def render_json(entries, orphans, counts) -> str:
 
 def render_status(counts) -> str:
     c = counts
-    bar_n = round(c["pct_referenced_or_better"] / 5)  # 20-cell bar
+    bar_n = round(c["pct_game_referenced_bytes"] / 5)  # 20-cell bar
     bar = "█" * bar_n + "░" * (20 - bar_n)
     return f"""# OpenRecet — status at a glance
 
@@ -293,33 +348,35 @@ def render_status(counts) -> str:
 > narrative lives in `PROGRESS.md`, durable RE in `findings/`, full map in
 > `port-ledger.md`.
 
-## Port INVENTORY (source markers — NOT runtime proof)
+## Port inventory (source markers)
 
 ```
-{bar}  {c['pct_referenced_or_better']}% referenced-or-better   ({c['inv_instrumented']} instrumented)
+{bar}  {c['pct_game_referenced_bytes']}% of the game code referenced in src/ (by bytes)
 ```
 
-| inventory state    | count | evidence (a `src/` marker only — no runtime) |
-|--------------------|------:|----------------------------------------------|
+- **Game code** (< 0x4a0000): {c['game_referenced']} of {c['game_functions']} functions
+  ({c['game_referenced_bytes'] // 1024} of {c['game_bytes'] // 1024} KB) have a `src/` marker.
+- **Statically linked libraries** (D3DX8 / MSVC CRT, ≥ 0x4a0000): {c['lib_functions']} functions;
+  the port links the system DLLs instead ({c['lib_referenced']} referenced: math helpers whose
+  float results it mirrors).
+
+| inventory state (all ranges) | count | evidence (a `src/` marker only) |
+|------------------------------|------:|---------------------------------|
 | instrumented       | {c['inv_instrumented']:>5} | `CALL_TRACE_ENTER(_STUB)` probe wired ({c['inv_instrumented_full']} full + {c['inv_instrumented_stub']} stub) |
 | implemented        | {c['inv_implemented']:>5} | `PORT-OF(0xVA)` author attestation, no probe |
-| source-referenced  | {c['inv_source_referenced']:>5} | a `FUN_<va>` appears in `src/` (mention/provenance — **not** a port claim) |
+| source-referenced  | {c['inv_source_referenced']:>5} | a `FUN_<va>` appears in `src/` (mention/provenance) |
 | discovered         | {c['inv_discovered']:>5} | exists in the engine, no `src/` reference    |
 | **total non-thunk**| **{c['non_thunk_functions']:>3}** | of {c['engine_functions_total']} incl. thunks |
 
-## Port RUNTIME proof (cross-target)
+A marker is inventory, not parity; the evidence is the next section.
 
-```
-{c['runtime_proven']} function{'' if c['runtime_proven'] == 1 else 's'} runtime-proven   ({c['pct_runtime_proven']}%)
-```
+## Verified against retail (rhost)
 
-**INVENTORY ≠ PARITY**: an instrumented probe is a *diffable* point, not proof a
-function ran or matched retail. No runtime evidence is bound today: the
-2026-07 proof-bundle binding was retired on 2026-10-13 (methodology reset,
-`audits/2026-10-13-methodology-reset.md`); runtime evidence is to come from the
-in-process retail host (`findings/in-process-retail-host.md`). Prior human
-attestations in `findings/confirmed-parity-ledger.md` are UNVERIFIED pending
-re-verification.
+{render_coverage()}
+
+Per-function runtime binding in `port-ledger.json` (`runtime_state`) is not wired yet
+(retired with the 2026-07 proof bundles; `audits/2026-10-13-methodology-reset.md`).
+Pre-rhost attestations in `findings/confirmed-parity-ledger.md` stay UNVERIFIED.
 
 {c['orphan_refs_not_in_function_table']} VAs are referenced in src/ but absent from the function table
 (indirect/vtable targets or sub-helpers) — see `port-ledger.json` `orphan_refs`.

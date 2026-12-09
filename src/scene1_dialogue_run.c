@@ -129,7 +129,7 @@ void ive_scene_state_reset(struct ive_scene_state *s)
     s->drawn_revealed  = 0;   /* DAT_073a3e04 */
     s->window_open_ctr = -1;  /* DAT_005c797c */
     s->choice_mode     = -1;  /* DAT_073a6bcc */
-    /* PORT-DEBT(deferred, FUN_0046c9a2): box_pos_mode/off (DAT_005c7984/80) are
+    /* PORT-DEBT(stub, FUN_0046c9a2): box_pos_mode/off (DAT_005c7984/80) are
      * NOT reset by FUN_0046c0ae and their defaults + the windowpos handler body
      * are an unresolved RE gap — zeroed here, pinned in Layer 1. */
     s->box_pos_mode    = 0;

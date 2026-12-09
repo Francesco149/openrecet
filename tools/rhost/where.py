@@ -6,6 +6,7 @@
   where.py --top N                                  the ported functions with the most unhit blocks
   where.py blocks OUT                               rebuild the block list (recursive descent over the game code)
   where.py index BATCH_DIR                          rebuild the index from a coverage corpus batch
+  where.py summary                                  write docs/coverage-summary.json (STATUS.md's "Verified" section)
 
 Rebuild: `where.py blocks /tmp/bb.txt`, `rhost.py corpus --headless -j 8 --coverage /tmp/bb.txt`, then
 `where.py index <the corpus batch dir>`. The INT3 first-hit coverage leaves retail's frames / RNG unchanged
@@ -152,6 +153,46 @@ def cmd_top(n):
         print(f"  {miss:4d} unhit / {t:4d}  FUN_{fa:08x}  {L['status']:8s} {', '.join(L['src'][:1])}")
 
 
+def cmd_summary():
+    """the committed headline for STATUS.md: blocks hit, and game functions by executed x in-the-port
+    (in the port = a src/ marker in port-ledger.json; executed = any of its blocks hit)"""
+    d = json.load(gzip.open(INDEX, "rt"))
+    blocks, hits = [int(b, 16) for b in d["blocks"]], d["hits"]
+    fns = game_functions()
+    st = [a for a, _, _ in fns]
+    hitfn = set()
+    for b in blocks:
+        if ("%08x" % b) in hits:
+            hitfn.add(fns[bisect.bisect_right(st, b) - 1][0])
+    led = ledger()
+    f = collections.Counter()
+    lists = collections.defaultdict(list)
+    for fa, fb, name in fns:
+        L = led.get(fa)
+        # IDA-only entries (padding bytes, 5-byte jmp thunks, chunks Ghidra's table folds) count apart
+        side = "_untracked" if not L else "_ported" if L["inventory_state"] != "discovered" else "_unported"
+        k = ("hit" if fa in hitfn else "unhit") + side
+        f[k] += 1
+        f[k + "_bytes"] += fb - fa
+        if k != "hit_ported":
+            lists[k].append("FUN_%08x" % fa)
+    nhit = sum(1 for b in blocks if ("%08x" % b) in hits)
+    scen = {s for e in hits.values() for s, _ in e}
+    out = {
+        "_generated_by": "tools/rhost/where.py summary (from the coverage index; rebuild recipe in its docstring)",
+        "batch": os.path.basename(d["_batch"].rstrip("/")),
+        "scenarios": len(scen),
+        "blocks_total": len(blocks),
+        "blocks_hit": nhit,
+        "pct_blocks_hit": round(100.0 * nhit / max(1, len(blocks)), 1),
+        "functions": {k: f[k] for k in sorted(f)},
+        "lists": {k: lists[k] for k in sorted(lists)},
+    }
+    dst = os.path.join(ROOT, "docs", "coverage-summary.json")
+    open(dst, "w").write(json.dumps(out, indent=1) + "\n")
+    print(f"{nhit}/{len(blocks)} blocks, {len(scen)} scenarios; functions {dict(f)} → {dst}")
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
@@ -161,6 +202,8 @@ def main():
         cmd_blocks(a[1])
     elif a[0] == "index":
         cmd_index(a[1], a[2] if len(a) > 2 else None)
+    elif a[0] == "summary":
+        cmd_summary()
     elif a[0] == "--top":
         cmd_top(int(a[1]) if len(a) > 1 else 30)
     else:

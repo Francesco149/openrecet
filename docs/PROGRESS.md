@@ -7,6 +7,39 @@ the test harness has coverage metrics worth reporting.
 > `port-ledger.{json,md}` (per-function port status). This log is the dated
 > narrative; don't hand-track per-subsystem "done/not-done" status here.
 
+## 2026-12-09 — docs current again; STATUS measures the game code and retail coverage
+README status rewritten (the whole game ported and verified on every recorded path; what is left). `FRONT.md` cut to
+open work only (the full 2026-10..11 front: `archive/FRONT-2026-12-09-full.md`). `STATUS.md`: the headline counted the
+1,593 statically linked D3DX8 / CRT functions as unported (33.4 %); it now reports the game code (< 0x4a0000: 819 / 955
+functions, 95 % of the bytes referenced) and a **Verified against retail** section from `docs/coverage-summary.json`
+(`where.py summary`, committed; the retail-coverage join). PORT-DEBT kinds `render-coupled` / `oob` / `structure`
+added (20 tags had unknown kinds); STATUS and `port-debt.md` now count the same 36.
+
+## 2026-11-25..12-08 — mod-loader findings (no port change)
+The sibling `../recettear-mod-loader` / `../recettear-mods` sessions recorded the engine facts they needed here
+(`findings/`, sessions S14..S25): party slots and facing, orders and the visit queue, combo writes, custom content
+(formdata, descriptor timing), map init on the load thread, mod scripts through the compiler's loose fopen, retail's
+single-threaded CRT, dungeon actor tables and yaw, the start-up sequence, the BGM backend under wine / Proton,
+recet.ini formats, what assumes 4:3. The Windows box failed memslammer (2026-11-25): `FRONT.md` lists the `win`
+results to retest.
+
+## 2026-11-16..24 — per-tick state hashes; every story scene, adventurer and boss arm recorded
+**Goldens v2 / v3.** Retail hashes 8 retail-layout blocks after every tick (actors, party, records B / C, drops,
+objects, popups), then a scalars block of 122 flow / menu / UI dwords (v3); the port splits on the first mismatch, so
+`triage` reports `state: BLOCK differs, RNG identical`. The first corpus triage on v2 found 39 splits, fixed the same
+day (records B x87 rounding, the house pose release, Continue re-running FUN_00435c98, …); two portstate audit waves
+(126 VAs) fixed script fade modes, the dialogue counter, the day-end flag, boot money, the encyclopedia item, the
+title hand cursor. **Corpus 190 identical / 1 no-flat on v3; `headless-check --target win` 191/191.**
+**Coverage.** `rhost.py corpus --coverage` (INT3 first-hit, retail unchanged) + `where.py`: 84.6 % of 30,183 game
+blocks run; dead code mapped (dungeon object kinds, record / particle types, the boot loader, debug paths;
+`findings/retail-coverage.md`); the 39 ported-but-unrecorded functions became probe tasks.
+**Probes → port.** Every shop story-probe arm (`findings/shop-story-scenes.md`), every adventurer joining, order
+deliveries, Euria, Survival's shop and first payment, Arma's 15 weapons, charge attacks, combat / boss edges
+(finishers, exhaustion, the hurry-up wisps, the Obsidian first trip), saves inside the guilds, `easydisp`, the item
+limit, the title's Clear Save Data. Port fixes from their splits: records B 0x74 / 0x75 / 0x9b, the quest sale, the
+rank escalation's bare return, the party web's hook, the pause Save's card types 6 / 11, actor AI types 42 / 43, the
+poison / kill calls, the wisp AI. **Gates 222/222** (Windows `-j8`, 2026-11-24, port d773cbdd).
+
 ## 2026-11-16 — stray wine processes reaped; the pumpkin portblock item closed
 maximus held five wine system processes of `prefix-headless` (services / plugplay / explorer / svchost / rpcss) for 5 days
 after their wineserver died: a session's `killpg(9)` takes the server, not what wineboot started in other groups.

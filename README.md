@@ -38,24 +38,34 @@ customer-service negotiation UI rendered over the live shop.*
 In memory of Andrew Dice / [@SpaceDrakeCF](https://x.com/SpaceDrakeCF)
 and Carpe Fulgur.
 
-## Status — playable, unfinished
+## Status — the whole game, verified on every recorded path
 
-The port boots, plays and saves through the whole game: from the opening
-prologue, the shop days and the dungeons through the ending, New Game+ and the
-Survival modes. It is **not finished**. Many functions are still stubs or
-shortcuts (tagged `PORT-DEBT` in the source, listed in
-[`docs/port-debt.md`](docs/port-debt.md)), and only the paths a recording has
-reached are checked against the original. Expect bugs off those paths. Rendering
-and audio are checked less than game logic.
+The port plays the whole game: the opening prologue, the shop days, all five
+dungeons (Lapis Ruins down to 100F), every boss, every adventurer joining, the
+story scenes, the ending, New Game+, Endless Mode, both Survival modes and Boss
+Rush. Each of these is checked against the original engine tick by tick on
+recordings, and its `save.dat` byte for byte (see below). The recordings run
+85% of the original game code; nearly all of the code they don't reach is debug
+code or code the game never calls.
+
+What is left:
+
+- **Graphics and sound** are checked much less than game logic. A handful of
+  things are known not to be drawn yet (the sun sprite, two of Tear's info
+  pages, the shop behind the day-end screen). Game state is hashed every tick,
+  but pixels and audio are compared by eye and ear.
+- **36 known shortcuts** in the code, tagged `PORT-DEBT` and listed in
+  [`docs/port-debt.md`](docs/port-debt.md), most of them drawing-only.
+- **Paths no recording has reached yet**, such as rare branches of a few fights.
+  Off those paths the port is ported from the original code but unchecked.
 
 Where things stand:
 
 - **[`docs/FRONT.md`](docs/FRONT.md)**: the open work and the latest results.
 - **[`docs/PROGRESS.md`](docs/PROGRESS.md)**: dated changelog.
-- **[`docs/STATUS.md`](docs/STATUS.md)** and
-  **[`docs/port-ledger.md`](docs/port-ledger.md)**: per-function inventory,
-  generated from the source. It counts source markers only, not proof that a
-  function matches retail.
+- **[`docs/STATUS.md`](docs/STATUS.md)**: headline numbers, generated: how much
+  of the game code is ported, and how much of it the recordings reach.
+  Per-function map: [`docs/port-ledger.md`](docs/port-ledger.md).
 
 **[Recettear Agent Runs](https://claude.ai/artifact/DtZTrpxVmeBmEQ97eDEtBG)**
 has videos and notes from the AI agents that play the original game to make
@@ -82,8 +92,9 @@ cover things nobody has recorded yet, such as boss fights, rare menus and late
 dungeon floors. When the port splits from retail, the first frame where it
 differs points at the function to fix. Each fix is committed with its evidence.
 
-Today the gate suite is **165 checks over 112 scenarios** (tick-identical runs
-and byte-identical saves), and every one has to stay green. Other tools:
+Today the gate suite is **222 checks over 160 scenarios** (tick-identical runs
+and byte-identical saves), and every one has to stay green. The whole corpus is
+226 recordings. Other tools:
 
 - Direct3D 8 command-stream capture and replay for visual checks;
 - a host unit suite for decoders and game logic, run under

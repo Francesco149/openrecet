@@ -44,7 +44,8 @@ SRC = REPO / "src"
 DEBT_JSON = REPO / "docs" / "port-debt.json"
 DEBT_MD = REPO / "docs" / "port-debt.md"
 
-KINDS = ("stub", "synthetic-data", "simplified", "hardcode", "scaffold", "force-flag")
+KINDS = ("stub", "synthetic-data", "simplified", "hardcode", "scaffold", "force-flag",
+         "render-coupled", "oob", "structure")
 
 # PORT-DEBT(<kind>, <fn>): <desc up to end of line>
 # Tolerant of whitespace; the description runs to the line end (one-line rule),
@@ -144,6 +145,9 @@ def render_md(tags: list[dict], counts: dict) -> str:
         f"| hardcode | {c['by_kind']['hardcode']} | fixed constant where the engine computes/sources it |",
         f"| scaffold | {c['by_kind']['scaffold']} | sanity-test plumbing, no engine counterpart (NONE) |",
         f"| force-flag | {c['by_kind']['force-flag']} | `--force-*` injection standing in for real sourcing |",
+        f"| render-coupled | {c['by_kind']['render-coupled']} | the sim side matches retail; a draw / asset side effect is missing |",
+        f"| oob | {c['by_kind']['oob']} | retail reads past a table on bad data; the port does not mirror the garbage |",
+        f"| structure | {c['by_kind']['structure']} | code shape differs from retail (split / duplicated model); behaviour equal |",
         "",
     ]
     if c["unknown_kinds"]:

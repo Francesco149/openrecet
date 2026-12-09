@@ -4,23 +4,17 @@
  "counts": {
   "total": 36,
   "by_kind": {
-   "stub": 9,
+   "stub": 11,
    "synthetic-data": 0,
-   "simplified": 6,
+   "simplified": 7,
    "hardcode": 1,
    "scaffold": 0,
-   "force-flag": 0
-  },
-  "unknown_kinds": {
-   "actor-table-split": 1,
-   "continue-arm": 1,
-   "deferred": 1,
-   "house-teardown": 1,
+   "force-flag": 0,
+   "render-coupled": 12,
    "oob": 3,
-   "render-coupled": 11,
-   "semantic-collision": 1,
-   "structure": 1
+   "structure": 2
   },
+  "unknown_kinds": {},
   "retiring_engine_fns": 27,
   "by_engine_fn": {
    "FUN_00452809": 3,
@@ -54,30 +48,6 @@
  },
  "tags": [
   {
-   "kind": "actor-table-split",
-   "engine_fn": "FUN_0041f4a6",
-   "desc": "fold its users onto g_actor.",
-   "file": "src/actor_table.h",
-   "line": 17,
-   "kind_known": false
-  },
-  {
-   "kind": "continue-arm",
-   "engine_fn": "FUN_0049a59e",
-   "desc": "the rest of the arm (the",
-   "file": "src/scene.c",
-   "line": 157,
-   "kind_known": false
-  },
-  {
-   "kind": "deferred",
-   "engine_fn": "FUN_0046c9a2",
-   "desc": "box_pos_mode/off (DAT_005c7984/80) are",
-   "file": "src/scene1_dialogue_run.c",
-   "line": 132,
-   "kind_known": false
-  },
-  {
    "kind": "hardcode",
    "engine_fn": "NONE",
    "desc": "active save-slot pinned to bank 0;",
@@ -86,20 +56,12 @@
    "kind_known": true
   },
   {
-   "kind": "house-teardown",
-   "engine_fn": "FUN_00474d92",
-   "desc": "the engine frees the shop",
-   "file": "src/scene1_player_ctrl.c",
-   "line": 841,
-   "kind_known": false
-  },
-  {
    "kind": "oob",
    "engine_fn": "0x43e...",
    "desc": "types >= 64 read past DAT_005c23f0 into",
    "file": "src/scene1_records_b_tick.c",
    "line": 3261,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "oob",
@@ -107,7 +69,7 @@
    "desc": "rows past the enemylist",
    "file": "src/actor_ai.c",
    "line": 147,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "oob",
@@ -115,7 +77,7 @@
    "desc": "a type outside enemy.txt reads past DAT_005c241c",
    "file": "src/actor_ai.c",
    "line": 185,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -123,7 +85,7 @@
    "desc": "the menu, note, lecture and",
    "file": "src/scene1_player_ctrl.c",
    "line": 1751,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -131,7 +93,7 @@
    "desc": "the arms that call FUN_00452809 arm",
    "file": "src/scene1_tutorial_dispatch.h",
    "line": 13,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -139,7 +101,7 @@
    "desc": "the blackout (DAT_0438bf74, a draw quad)",
    "file": "src/scene_adv_guild.c",
    "line": 258,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -147,7 +109,7 @@
    "desc": "the blackout quad, as at the tutorial sites).",
    "file": "src/scene_guild.c",
    "line": 586,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -155,7 +117,7 @@
    "desc": "the movers (DAT_0438c150,",
    "file": "src/scene1_walker_pass_init.c",
    "line": 522,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -163,7 +125,7 @@
    "desc": "the item info panel's texts also run",
    "file": "src/customer_service.c",
    "line": 2458,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -171,7 +133,7 @@
    "desc": "the",
    "file": "src/dungeon_flow.c",
    "line": 2727,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -179,7 +141,15 @@
    "desc": "the dungeon's D3D teardown",
    "file": "src/dungeon_results.c",
    "line": 152,
-   "kind_known": false
+   "kind_known": true
+  },
+  {
+   "kind": "render-coupled",
+   "engine_fn": "FUN_00474d92",
+   "desc": "the engine frees the shop",
+   "file": "src/scene1_player_ctrl.c",
+   "line": 841,
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -187,7 +157,7 @@
    "desc": "the carried table's items (drawn",
    "file": "src/scene1_player_ctrl.c",
    "line": 1427,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -195,7 +165,7 @@
    "desc": "the eye / lookat writes); the",
    "file": "src/scene1_player_ctrl.c",
    "line": 2334,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "render-coupled",
@@ -203,15 +173,7 @@
    "desc": "the results screen's assets",
    "file": "src/scene_pause.c",
    "line": 1621,
-   "kind_known": false
-  },
-  {
-   "kind": "semantic-collision",
-   "engine_fn": "FUN_00432e50",
-   "desc": "the customer-service arm's ground",
-   "file": "src/collision_query.c",
-   "line": 15,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "simplified",
@@ -219,6 +181,14 @@
    "desc": "ports ONLY Pass F (L423-481), not the",
    "file": "src/scene1_pass_f.c",
    "line": 8,
+   "kind_known": true
+  },
+  {
+   "kind": "simplified",
+   "engine_fn": "FUN_00432e50",
+   "desc": "the customer-service arm's ground",
+   "file": "src/collision_query.c",
+   "line": 15,
    "kind_known": true
   },
   {
@@ -263,11 +233,19 @@
   },
   {
    "kind": "structure",
+   "engine_fn": "FUN_0041f4a6",
+   "desc": "fold its users onto g_actor.",
+   "file": "src/actor_table.h",
+   "line": 17,
+   "kind_known": true
+  },
+  {
+   "kind": "structure",
    "engine_fn": "FUN_0048670f",
    "desc": "one retail-shaped master tick.",
    "file": "src/scene1_sim.c",
    "line": 191,
-   "kind_known": false
+   "kind_known": true
   },
   {
    "kind": "stub",
@@ -311,6 +289,14 @@
   },
   {
    "kind": "stub",
+   "engine_fn": "FUN_0046c9a2",
+   "desc": "box_pos_mode/off (DAT_005c7984/80) are",
+   "file": "src/scene1_dialogue_run.c",
+   "line": 132,
+   "kind_known": true
+  },
+  {
+   "kind": "stub",
    "engine_fn": "FUN_00473c15",
    "desc": "the floor's render assets (see",
    "file": "src/scene1_preload.c",
@@ -339,6 +325,14 @@
    "desc": "the",
    "file": "src/scene_day_end.c",
    "line": 172,
+   "kind_known": true
+  },
+  {
+   "kind": "stub",
+   "engine_fn": "FUN_0049a59e",
+   "desc": "the rest of the arm (the",
+   "file": "src/scene.c",
+   "line": 157,
    "kind_known": true
   }
  ]

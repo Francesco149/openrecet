@@ -2,7 +2,7 @@
 
 > **Status:** authoritative project-level policy
 >
-> **Last verified:** 2026-07-16
+> **Last verified:** 2026-12-09
 >
 > **Live implementation front:** `FRONT.md`
 >
@@ -127,14 +127,15 @@ Neither lane can substitute for the other.
 | Derived implementation inventory | `STATUS.md`, `port-ledger.*`, `port-debt.*` |
 | Verification methodology (2026-10-13 reset) | `audits/2026-10-13-methodology-reset.md` |
 | Active per-subsystem plans | `plans/README.md` |
-| Operational trace workflow | `trace-workflow.md` |
+| Operational verification (rhost, agent drive) | `../tools/rhost/README.md`, `../tools/drive/README.md` |
 | Durable findings | `findings/INDEX.md` |
 | Historical decisions/audits | `audits/`, `archive/` |
 | Agent/reasoning split | `AGENT-WORKFLOW.md` |
 | Documentation ownership/staleness rules | `DOCUMENTATION.md` |
 
-`STATUS.md` is a generated source-inventory view. Its `verified`/`ported` labels must
-not be read as whole-game parity proof; no runtime evidence is bound today.
+`STATUS.md` is generated: a source-inventory view plus the retail-coverage summary of the
+recorded corpus. Inventory is not parity; the runtime evidence is the gate / triage results
+over the recordings, scoped to the paths they reach.
 
 ## 7. Macro sequencing
 
@@ -153,6 +154,10 @@ repeated uncertainty. The broad convergence sequence is:
 This sequence is not a feature-priority shortcut. A reached feature is not complete
 until its proof and coverage obligations are recorded.
 
+**Position (2026-12-09):** steps 1–5 are ported and gate-verified on every recorded path
+(`FRONT.md` "Where it stands"); the work is step 6: the unrecorded reachable branches,
+the remaining `PORT-DEBT`, render / audio parity, and replacing pinned legacy traces.
+
 ## 8. Build and validation entry points
 
 ```sh
@@ -161,9 +166,9 @@ nix develop --command make -C tests run
 nix develop --command python3 tools/run_python_tests.py
 ```
 
-Run Windows binaries only through `tools/run-openrecet.sh` or the scenario/probe
-supervisors. Use `tools/scenario-test.py` for deterministic target runs and
-`tools/trace_studio_v3/orv3_window.py` for identity-aligned render windows.
+Run Windows binaries only through `tools/run-openrecet.sh` or rhost. Parity runs:
+`python3 tools/rhost/rhost.py gates | triage | corpus` (`tools/rhost/README.md`);
+render windows: `tools/trace_studio_v3/` (`plans/trace-studio-v3.md`).
 
 ## 9. Historical record
 

@@ -154,7 +154,7 @@ void scene_post_fade_init(void)
             }
         }
         /* L111855-111863: the expedition bag size by merchant level + an empty
-         * bag.  PORT-DEBT(continue-arm, FUN_0049a59e): the rest of the arm (the
+         * bag.  PORT-DEBT(stub, FUN_0049a59e): the rest of the arm (the
          * stock / equip validity sweeps, the title-menu entry 4 / 6 arms) is
          * not ported. */
         if (work)

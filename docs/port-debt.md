@@ -16,15 +16,15 @@ the answer to *"what's still faked in code that looks done?"*
 
 | kind | count | meaning |
 |------|------:|---------|
-| stub | 9 | wired call boundary, body incomplete |
+| stub | 11 | wired call boundary, body incomplete |
 | synthetic-data | 0 | hand-made table standing in for real engine data |
-| simplified | 6 | reduced control flow / state machine vs retail |
+| simplified | 7 | reduced control flow / state machine vs retail |
 | hardcode | 1 | fixed constant where the engine computes/sources it |
 | scaffold | 0 | sanity-test plumbing, no engine counterpart (NONE) |
 | force-flag | 0 | `--force-*` injection standing in for real sourcing |
-
-> ⚠️  **20 tag(s) use an unknown kind**: actor-table-split (1), continue-arm (1), deferred (1), house-teardown (1), oob (3), render-coupled (11), semantic-collision (1), structure (1).
-> Valid kinds: stub, synthetic-data, simplified, hardcode, scaffold, force-flag.
+| render-coupled | 12 | the sim side matches retail; a draw / asset side effect is missing |
+| oob | 3 | retail reads past a table on bad data; the port does not mirror the garbage |
+| structure | 2 | code shape differs from retail (split / duplicated model); behaviour equal |
 
 ## By retiring engine function
 
@@ -58,7 +58,7 @@ the answer to *"what's still faked in code that looks done?"*
 | FUN_004cdd9f | 1 |
 | scene1-rng-stream-parity.md | 1 |
 
-## stub (9)
+## stub (11)
 
 | retire | location | what's synthetic |
 |--------|----------|------------------|
@@ -67,20 +67,23 @@ the answer to *"what's still faked in code that looks done?"*
 | FUN_0040cea6 | src/movie.c:102 | the BGM stream's loop (FUN_0040cf88, |
 | FUN_00435dcd | src/stage_post_load.c:222 | modes outside 0..5 read the caps past |
 | FUN_00468ddc | src/customer_service.c:1264 | an index < -1 or >= 32 with its mod-32 bit |
+| FUN_0046c9a2 | src/scene1_dialogue_run.c:132 | box_pos_mode/off (DAT_005c7984/80) are |
 | FUN_00473c15 | src/scene1_preload.c:329 | the floor's render assets (see |
 | FUN_00473c15 | src/scene1_preload.c:375 | the floor's render assets — the enemy |
 | FUN_00473c15 | src/scene_adv_guild.c:381 | the dungeon loader arm (FUN_00474a9a's |
 | FUN_0048e49c | src/scene_day_end.c:172 | the |
+| FUN_0049a59e | src/scene.c:157 | the rest of the arm (the |
 
 ## synthetic-data (0)
 
 _none_
 
-## simplified (6)
+## simplified (7)
 
 | retire | location | what's synthetic |
 |--------|----------|------------------|
 | FUN_004161c7 | src/scene1_pass_f.c:8 | ports ONLY Pass F (L423-481), not the |
+| FUN_00432e50 | src/collision_query.c:15 | the customer-service arm's ground |
 | FUN_00465db4 | src/customer_service.c:1569 | <D1>'s length is DAT_0730b274 = |
 | FUN_00473c03 | src/scene1_intro_dialogue.c:460 | the engine teardown also restores the |
 | FUN_00490e56 | src/guild_stock.c:43 | the other runtime globals it crosses |
@@ -101,28 +104,35 @@ _none_
 
 _none_
 
-## unknown-kind (fix these tags)
+## render-coupled (12)
 
-| kind | retire | location | what's synthetic |
-|------|--------|----------|------------------|
-| actor-table-split | FUN_0041f4a6 | src/actor_table.h:17 | fold its users onto g_actor. |
-| continue-arm | FUN_0049a59e | src/scene.c:157 | the rest of the arm (the |
-| deferred | FUN_0046c9a2 | src/scene1_dialogue_run.c:132 | box_pos_mode/off (DAT_005c7984/80) are |
-| house-teardown | FUN_00474d92 | src/scene1_player_ctrl.c:841 | the engine frees the shop |
-| oob | 0x43e... | src/scene1_records_b_tick.c:3261 | types >= 64 read past DAT_005c23f0 into |
-| oob | FUN_0042df55 | src/actor_ai.c:147 | rows past the enemylist |
-| oob | FUN_0042df55 | src/actor_ai.c:185 | a type outside enemy.txt reads past DAT_005c241c |
-| render-coupled | FUN_00409925 | src/scene1_player_ctrl.c:1751 | the menu, note, lecture and |
-| render-coupled | FUN_00452809 | src/scene1_tutorial_dispatch.h:13 | the arms that call FUN_00452809 arm |
-| render-coupled | FUN_00452809 | src/scene_adv_guild.c:258 | the blackout (DAT_0438bf74, a draw quad) |
-| render-coupled | FUN_00452809 | src/scene_guild.c:586 | the blackout quad, as at the tutorial sites). |
-| render-coupled | FUN_00457714 | src/scene1_walker_pass_init.c:522 | the movers (DAT_0438c150, |
-| render-coupled | FUN_00469b3a | src/customer_service.c:2458 | the item info panel's texts also run |
-| render-coupled | FUN_00474d92 | src/dungeon_flow.c:2727 | the |
-| render-coupled | FUN_00474d92 | src/dungeon_results.c:152 | the dungeon's D3D teardown |
-| render-coupled | FUN_00485f8c | src/scene1_player_ctrl.c:1427 | the carried table's items (drawn |
-| render-coupled | FUN_0048670f | src/scene1_player_ctrl.c:2334 | the eye / lookat writes); the |
-| render-coupled | FUN_0048f87c | src/scene_pause.c:1621 | the results screen's assets |
-| semantic-collision | FUN_00432e50 | src/collision_query.c:15 | the customer-service arm's ground |
-| structure | FUN_0048670f | src/scene1_sim.c:191 | one retail-shaped master tick. |
+| retire | location | what's synthetic |
+|--------|----------|------------------|
+| FUN_00409925 | src/scene1_player_ctrl.c:1751 | the menu, note, lecture and |
+| FUN_00452809 | src/scene1_tutorial_dispatch.h:13 | the arms that call FUN_00452809 arm |
+| FUN_00452809 | src/scene_adv_guild.c:258 | the blackout (DAT_0438bf74, a draw quad) |
+| FUN_00452809 | src/scene_guild.c:586 | the blackout quad, as at the tutorial sites). |
+| FUN_00457714 | src/scene1_walker_pass_init.c:522 | the movers (DAT_0438c150, |
+| FUN_00469b3a | src/customer_service.c:2458 | the item info panel's texts also run |
+| FUN_00474d92 | src/dungeon_flow.c:2727 | the |
+| FUN_00474d92 | src/dungeon_results.c:152 | the dungeon's D3D teardown |
+| FUN_00474d92 | src/scene1_player_ctrl.c:841 | the engine frees the shop |
+| FUN_00485f8c | src/scene1_player_ctrl.c:1427 | the carried table's items (drawn |
+| FUN_0048670f | src/scene1_player_ctrl.c:2334 | the eye / lookat writes); the |
+| FUN_0048f87c | src/scene_pause.c:1621 | the results screen's assets |
+
+## oob (3)
+
+| retire | location | what's synthetic |
+|--------|----------|------------------|
+| 0x43e... | src/scene1_records_b_tick.c:3261 | types >= 64 read past DAT_005c23f0 into |
+| FUN_0042df55 | src/actor_ai.c:147 | rows past the enemylist |
+| FUN_0042df55 | src/actor_ai.c:185 | a type outside enemy.txt reads past DAT_005c241c |
+
+## structure (2)
+
+| retire | location | what's synthetic |
+|--------|----------|------------------|
+| FUN_0041f4a6 | src/actor_table.h:17 | fold its users onto g_actor. |
+| FUN_0048670f | src/scene1_sim.c:191 | one retail-shaped master tick. |
 

@@ -14,7 +14,7 @@
  * touches get a name), so `rhost --hook shadow:` compares whole records.
  * The older semantic model of the same table, g_scene1_people
  * (scene1_particles_tick.h), predates this and is
- * PORT-DEBT(actor-table-split, FUN_0041f4a6): fold its users onto g_actor.
+ * PORT-DEBT(structure, FUN_0041f4a6): fold its users onto g_actor.
  */
 #ifndef OPENRECET_ACTOR_TABLE_H
 #define OPENRECET_ACTOR_TABLE_H
