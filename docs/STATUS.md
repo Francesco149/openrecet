@@ -75,7 +75,7 @@ goldens v3) and by byte-identical `save.dat`. Agents author recordings with `./r
 - **Retail coverage** (`findings/retail-coverage.md`, headline in `STATUS.md`): 85.0 % of the game code's basic blocks
   run in some recording (223 scenarios, 2026-12-09); every unreached sim function is a debug path or dead code (mapped).
 - **Port source unchanged since d773cbdd (2026-11-24)**; 2026-11-25..12-08 went to mod-loader findings.
-- **What is left** = the open items below: 36 registered PORT-DEBTs (mostly render side), a few known state
+- **What is left** = the open items below: 43 registered PORT-DEBTs (mostly render side), a few known state
   residuals, reachable-but-unrecorded branches, and render / audio parity (checked far less than logic).
 
 ### Open — port parity (agents can do these without the owner)

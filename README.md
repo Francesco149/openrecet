@@ -54,7 +54,7 @@ What is left:
   things are known not to be drawn yet (the sun sprite, two of Tear's info
   pages, the shop behind the day-end screen). Game state is hashed every tick,
   but pixels and audio are compared by eye and ear.
-- **36 known shortcuts** in the code, tagged `PORT-DEBT` and listed in
+- **43 known shortcuts** in the code, tagged `PORT-DEBT` and listed in
   [`docs/port-debt.md`](docs/port-debt.md), most of them drawing-only.
 - **Paths no recording has reached yet**, such as rare branches of a few fights.
   Off those paths the port is ported from the original code but unchecked.
