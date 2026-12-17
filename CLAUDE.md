@@ -6,8 +6,7 @@ against the user's own exe — not an MVP, not byte-identical. Legal line: **nev
 redistribute game assets** (the user owns the game; we read their files at runtime; never
 commit game data, decompiled output or save blobs).
 
-Dense on purpose; auto-loads every session. **The repo is the source of truth**; the
-`~/.claude` auto-memory holds pointers only.
+Dense on purpose; auto-loads every session.
 
 ## Session start
 1. `git log -n 5 --oneline`
@@ -24,12 +23,11 @@ Dense on purpose; auto-loads every session. **The repo is the source of truth**;
 - **`ssh win`** — Windows desktop, native OpenSSH on cutestation:2222, PowerShell shell.
   If the alias's address is stale (the box on wifi), `export RHOST_WIN=win-wifi` (or any alias of
   `cutestation.soy:2222`): every rhost / rd command takes the host from it.
-  sshd runs in session 0 (no desktop ⇒ no D3D), so GUI/D3D jobs go through the rhost
-  queue runner (`tools/rhost/README.md`). IDA Pro 9.4 lives here (`C:\orc-ida\`).
+  GUI/D3D jobs go through the rhost queue runner (`tools/rhost/README.md`). IDA Pro 9.4 lives here (`C:\orc-ida\`).
   A full C: wedges its sshd: every Windows run / rd session refuses below `RHOST_WIN_MIN_FREE_GB` (30)
   free (`WINDOWS DISK GUARD`); a subagent reports it, the orchestrator frees space (README "Disk guard").
-- **bunker** — temporary NixOS box `root@10.0.10.58` (`RHOST_BUNKER`): headless wine batches in one bounded pool;
-  rules + teardown: `tools/bunker/README.md`.
+- **bunker** — headless wine batches and rd sessions while its ssh is open, only inside our bounded pool:
+  `tools/bunker/README.md`.
 - **`ssh wslop`** — WSL NixOS, optional; up only while the owner has a WSL terminal open (ask; no keepalives).
 - **`cold`** — backups.
 
@@ -100,11 +98,10 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
   skip without `vendor/`.
 - **Python tool tests:** `python3 tools/run_python_tests.py`.
 - **rhost:** `python3 tools/rhost/rhost.py run|det|corpus|record|flatten|diff` (auto
-  build + stage). Results go to `/mnt/ephemeral/openrecet/rhost-runs/`. `--target bunker`: headless retail
-  batches (`run --headless`, `headless-check`, `snap-check`, `skip-check`) on bunker; not port / gates.
+  build + stage). Results go to `/mnt/ephemeral/openrecet/rhost-runs/`.
 - **rd:** `./rd new|play|tap|status|text|eval|ram|ck|undo|search|look|strip|verify|check|file|port`
   (`tools/drive/drive.py`); runs in `/mnt/ephemeral/openrecet/drive/runs/`; host choice (`RD_HOST`, Windows native
-  = float-faithful, else bunker, else wine): `tools/drive/README.md` "Where sessions run".
+  = float-faithful and preferred, else bunker, else wine): `tools/drive/README.md` "Where sessions run".
 - **Game data:** maximus `/mnt/ephemeral/openrecet/staged_retail/` (unpacked exe + data);
   Windows `C:\orc-rhost\game\` (pristine; rhost writes go to the run dir). Use
   `recettear.unpacked.exe` (Steamless); `vendor/original` is SteamStub-encrypted.
@@ -118,10 +115,9 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
 - **Terse prose** (user policy 2026-06-21, revertible): telegraphic responses, docs and
   commits; code, hex, identifiers, paths, numbers and gate expressions verbatim.
   Reasoning depth stays.
-- **Subagent briefs carry the call budget:** no tool call blocks > ~4 min, no idle wait > ~4 min; long jobs
-  detached + polled in ≤ 3 min steps (global prompt-cache rule).
 - **Batch** independent tool calls in one turn. Delegate mechanical/search work to
-  subagents; keep RE interpretation, parity adjudication and cross-subsystem decisions
+  subagents (rd drivers: at most 3 at once, `-j 2`; overlapping rhost jobs stall `gates`, ~1 h alone, so run it once per
+  change set and build to `build/alt` meanwhile); keep RE interpretation, parity adjudication and cross-subsystem decisions
   (`docs/AGENT-WORKFLOW.md`, R1/R2/R3).
 - **Commits:** in logical units, without being asked. Master only, no branches. Push
   master whenever there are commits (owner rule 2026-12-08; the daily build's push stays, `tools/ci/daily_build.py`). The pre-commit hook (`core.hooksPath=tools/git-hooks`) regenerates
@@ -129,11 +125,9 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
 - **Knowledge in `docs/`.** `FRONT.md` holds only open work; resolved arcs move to
   `PROGRESS.md` or findings in the same edit. Archive, don't delete prose
   (`docs/archive/`); git history is the archive for code.
-- **If a tool can't show you something, improve the tool** (then it's one command next
-  time). Don't hand-wave a divergence as phase/RNG on work in progress.
+- Don't hand-wave a divergence as phase/RNG on work in progress.
 - **Human verification:** never ask the human to reconstruct state. Give a
   one-command setup and say exactly what to look for.
-- **Suggest `/clear`** when a self-contained arc lands.
 
 ## Where to read next
 - **Status/coverage:** `docs/STATUS.md`, `docs/port-ledger.{md,json}` (derived; runtime
@@ -157,5 +151,5 @@ Open Phase-0 items: `docs/FRONT.md`. Superseded tools (Frida retail drive, pins,
 ## Storage on maximus
 - On cold, not local: `rhost-runs/` batches through 2026-11-14, `bunker-runs/`, `rhost-wine/runs/`;
   `/mnt/ephemeral/recettear-decomp/` whole (`offload fetch /mnt/ephemeral/recettear-decomp/build` before
-  `tools/oracle/coverage_join.py`). rhost batches grow ~30 GB/day: `offload park --fast` once committed.
-- Before recreating anything: `offload where|list|fetch`. Policy: `/opt/src/maximus/AGENTS.md` "Disk space".
+  `tools/oracle/coverage_join.py`). rhost batches grow ~30 GB/day (a corpus-wide sweep ~130): `df` before one,
+  `offload park --fast` once committed.
